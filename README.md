@@ -11,7 +11,7 @@ Our team collaboratively designed, developed, and deployed this full-stack web a
 
 | Member Name      | GitHub Username      | Role          |
 |------------------|----------------------|---------------|
-|                  |                      | Project Leader  |
+| Max Bergeron                 | MaxBergeron                     | Project Leader  |
 |                  |                      | Project Manager   |
 |                  |                      | GitHub Captain |
 |                  |                      |(Communication Leader - opt.)   |
