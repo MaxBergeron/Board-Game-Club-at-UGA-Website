@@ -1,4 +1,4 @@
-# Project_Name_Here
+# Momentum
 
 ##  Overview
 
@@ -7,7 +7,7 @@ Our team collaboratively designed, developed, and deployed this full-stack web a
 
 ---
 
-## Our Team - Group_Name_Here 
+## Our Team - Momentum
 
 | Member Name      | GitHub Username      | Role           |
 |------------------|----------------------|----------------|
@@ -29,7 +29,7 @@ Our team collaboratively designed, developed, and deployed this full-stack web a
 ## Repository Structure
 
 ```
-│── {project-name}
+│── momentum
 │   └── src
 │       └── app - App Router pages & API routes
 │            └──   components → list components
