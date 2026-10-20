@@ -9,12 +9,11 @@ Our team collaboratively designed, developed, and deployed this full-stack web a
 
 ## Our Team - Group_Name_Here 
 
-| Member Name      | GitHub Username      | Role          |
-|------------------|----------------------|---------------|
-| Max Bergeron                 | MaxBergeron                     | Project Leader  |
-|                  |                      | Project Manager   |
-|                  |                      | GitHub Captain |
-|                  |                      |(Communication Leader - opt.)   |
+| Member Name      | GitHub Username      | Role           |
+|------------------|----------------------|----------------|
+| Max Bergeron     | MaxBergeron          | Project Leader |
+|                  |                      | Project Manager|
+| Matthew Vaughn   | GingeyGameDev        | GitHub Captain |
 
 ---
 
