@@ -1,31 +1,34 @@
 # Weekly Status Report
 
-**Project Name:**  
-**Group Name:**  
-**Project Manager:**  
-
+**Project Name: Momentum**  
+**Group Name: Max Bergeron, Matthew, Mahek Jariya**  
+**Project Manager: Mahek Jariya**  
 
 ---
 
 ## Group Selfie
 Upload image to `/images/` and link it below:
 
-`![Group Photo](../images/group-selfie.jpg)`
+`![Group Photo](images/group-photo-week-1.jpeg)`
 
 ---
 ## Progress Summary - **Week #1:**  Monday, October 12th -  Sunday, October 18th
 
 ** What we completed this week:**  
-- 
--  
+-  Finalized our project idea and established the main goals and features of the application.
+-  Designed the UI for both authorized and unauthorized users, including pop-ups for adding items when users are not logged in.
+-  Discussed the application’s layout and user experience to establish a foundation for development.
 
 ** Issues / blockers encountered:**  
--  
--  
+-  Still working on establishing a consistent communication method and scheduling regular team meetings.
+-  Need to coordinate task assignments and individual responsibilities to ensure everyone contributes effectively.
+-  Some design and functionality details still need to be finalized before moving forward with implementation.
 
 ** Goals for next week:**  
--  
--  
+-  Finalize the UI design and begin implementing the functional user interface.
+-  Establish a consistent schedule for team meetings and improve communication regarding progress and tasks.
+-  Divide development tasks among team members and begin implementing the core application features.
+-  Set up the project structure and GitHub workflow to support collaborative development.
 
 ---
 
