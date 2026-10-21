@@ -1,0 +1,29 @@
+.banner {
+  display: grid;
+  min-height: clamp(150px, 24vw, 150px);
+  place-items: center;
+  padding: 1rem;
+  background-color: #111111;
+  background-image:
+    linear-gradient(rgb(0 0 0 / 20%), rgb(0 0 0 / 20%)),
+    url("/bgc-background.gif");
+  background-position: center;
+  background-size: cover;
+}
+
+.headerArt {
+  position: relative;
+  display: block;
+  width: min(100%, 2000px);
+  height: clamp(140px, 22vw, 250px);
+}
+
+.headerArt img {
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .banner {
+    min-height: 180px;
+  }
+}

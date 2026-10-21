@@ -1,0 +1,137 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: #111111;
+  border-bottom: 4px solid #ba0c2f;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 25%);
+}
+
+.navbar {
+  width: calc(100% - 2rem);
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: white;
+  text-decoration: none;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background-color: #ba0c2f;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.brandText small {
+  margin-top: 0.2rem;
+  color: #cccccc;
+  font-size: 0.5rem;
+  font-weight: 400;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.links a {
+  position: relative;
+  padding: 0.5rem 0;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.links a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background-color: #ef3340;
+  content: "";
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.links a:hover {
+  color: #ef3340;
+}
+
+.links a:hover::after {
+  transform: scaleX(1);
+}
+
+.authButton {
+  padding: 0.65rem 1.25rem;
+  border: 2px solid #ba0c2f;
+  border-radius: 6px;
+  background-color: #ba0c2f;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.authButton:hover {
+  background-color: #ef3340;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 1rem 0;
+    flex-direction: column;
+  }
+
+  .links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .links {
+    flex-direction: column;
+  }
+
+  .links a,
+  .authButton {
+    width: 100%;
+    text-align: center;
+  }
+}

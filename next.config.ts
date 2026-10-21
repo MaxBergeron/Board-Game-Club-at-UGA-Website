@@ -7,14 +7,16 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
+
+// Removed tailwind css because it was causing issues rendering the navbar css
+//turbopack: {
+//  rules: {
+//    "*.css": {
+//      loaders: ["@tailwindcss/turbopack"],
+//      as: "*.css",
+//    },
+//  },
+//},
 
 export default nextConfig;
