@@ -1,0 +1,7 @@
+.activityGrid {
+    display:grid;
+    gap:100px;
+    grid-template-columns: 40% 40%;
+    margin: 20px;
+    justify-content:space-evenly
+}

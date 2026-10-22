@@ -1,0 +1,14 @@
+.searchAdd{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    margin-block: 10px;
+    margin-inline: 1%;
+    height:40px;
+}
+
+.searchAdd button {
+    border-color: darkgoldenrod;
+    background-color: palegoldenrod;
+    width: 10%
+}
