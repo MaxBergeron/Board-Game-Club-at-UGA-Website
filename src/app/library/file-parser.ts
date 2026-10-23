@@ -38,9 +38,7 @@ export async function fetchGameData(filename: string): Promise<GameData> {
   }
 
   return {
-    name:
-      xmlDoc.querySelector('name[type="primary"]')?.getAttribute("value") ??
-      "Unknown game",
+    name: xmlDoc.querySelector('name[type="primary"]')?.getAttribute("value") ?? "Unknown game",
     image: xmlDoc.querySelector("image")?.textContent?.trim() ?? "",
     minPlayers: getNumericValue(xmlDoc, "minplayers"),
     maxPlayers: getNumericValue(xmlDoc, "maxplayers"),
