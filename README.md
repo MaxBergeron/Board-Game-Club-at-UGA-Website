@@ -12,7 +12,7 @@ Our team collaboratively designed, developed, and deployed this full-stack web a
 | Member Name      | GitHub Username      | Role           |
 |------------------|----------------------|----------------|
 | Max Bergeron     | MaxBergeron          | Project Leader |
-|                  |                      | Project Manager|
+| Mahek Jariya     | Mahekjariya9         | Project Manager|
 | Matthew Vaughn   | GingeyGameDev        | GitHub Captain |
 
 ---
