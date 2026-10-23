@@ -9,8 +9,7 @@
 ## Group Selfie
 Upload image to `/images/` and link it below:
 
-`![Group Photo](images/group-photo-week-1.jpeg)`
-![Week 1 Update](images/group-photo-week-1.jpeg)
+'![Week 1 Update](images/group-photo-week-1.jpeg)'
 
 ---
 ## Progress Summary - **Week #1:**  Monday, October 12th -  Sunday, October 18th
