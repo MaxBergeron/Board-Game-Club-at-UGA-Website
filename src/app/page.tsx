@@ -92,7 +92,7 @@ export default function Home() {
             }}
           >
             <Link
-              href="#games"
+              href="/library"
               style={{
                 background: "#facc15",
                 color: "#111827",
