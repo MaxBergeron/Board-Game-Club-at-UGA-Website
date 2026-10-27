@@ -9,7 +9,7 @@
 ## Group Selfie
 Upload image to `/images/` and link it below:
 
-'![Week 1 Update](images/group-photo-week-1.jpeg)'
+'![Group Photo](images/group-photo.jpeg)'
 
 ---
 ## Progress Summary - **Week #1:**  Monday, October 12th -  Sunday, October 18th
@@ -34,17 +34,22 @@ Upload image to `/images/` and link it below:
 
 ## Progress Summary - **Week #2:**  Monday, October 19th -  Sunday, October 25th
 
-** What we completed this week:**  
-- 
--  
+** What we completed this week:**
+-  Completed the three pages required for the Functional UI.
+-  Each group member designed and implemented a page for the project
+-  Developed the Momentum homepage with a welcome section, featured board games, and recent game activity
+-  Added board game images and navigation links to improve the user interface
+-  Integrated the pages into the group project and pushed individual changes to our respective branches
 
 ** Issues / blockers encountered:**  
--  
--  
+-  We encountered minimal challenges throughout the week
+-  Resolved image path and filename issues to ensure the board game images displayed correctly
 
 ** Goals for next week:**  
--  
--  
+-  Review and incorporate feedback from the peer review.
+-  Address any issues identified during the review process.
+-  Improve the UI and functionality based on feedback.
+-  Continue working toward the next project milestones.
 
 ---
 
