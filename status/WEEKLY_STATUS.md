@@ -56,17 +56,13 @@ Upload image to `/images/` and link it below:
 ## Progress Summary - **Week #3:**  Monday, October 26th -  Sunday, November 1st
 
 ** What we completed this week:**  
-- 
--  
+- The team was scheduled to complete the project on time.
 
 ** Issues / blockers encountered:**  
--  
--  
+-  The project needed two databases; one for game titles and another for users’ game logs.
 
 ** Goals for next week:**  
--  
--  
-
+-  Connect the database backend to the website and enable API queries from the website.
 ---
 
 ## Progress Summary - **Week #4:**  Monday, November 2nd -  Sunday, November 8th
