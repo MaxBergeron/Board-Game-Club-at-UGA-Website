@@ -1,13 +1,15 @@
 "use client"
 import LogList from "@/components/loglist";
 import "./activity-log.css"
+import {useAuth} from "@/context/auth-provider";
 import NewEntry from "@/components/newentry";
 import SearchBar from "@/components/searchbar";
-import { Activity, useState } from "react";
+import { useState } from "react";
 
 
 
 export default function ActivityLog() {
+  const { isLoggedIn } = useAuth();
   const [isAdding, setIsAdding] = useState(false)
 
   const closePrompt = () => {
@@ -24,16 +26,18 @@ export default function ActivityLog() {
       <h1>Activity Logger</h1>
       <div className="searchAdd">
         <SearchBar/>
-        <button onClick = {() => openPrompt()}>Add new entry</button>
+        {isLoggedIn && (
+          <button onClick={openPrompt}>Add new entry</button>
+        )}
       </div>
-      <div id="popup">
-        <Activity mode = {isAdding ? 'visible' : 'hidden'} >
+      {isLoggedIn && isAdding && (
+        <div id="popup">
           <div className="newItem">
-            <NewEntry/>
+            <NewEntry />
             <button onClick={closePrompt}>Close</button>
           </div>
-        </Activity>
-      </div>
+        </div>
+      )}
       <LogList/>
     </main>
   );
