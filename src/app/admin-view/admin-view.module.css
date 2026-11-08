@@ -1,0 +1,256 @@
+.admin {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  width: calc(100% - 2rem);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 0 3.5rem;
+  color: #171717;
+}
+
+.intro {
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #ba0c2f;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.intro h1,
+.accessMessage h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.intro > p:last-child,
+.panelHeader p,
+.accessMessage > p:not(.eyebrow) {
+  margin: 0.65rem 0 0;
+  color: #5b6472;
+  line-height: 1.6;
+}
+
+.panelGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.panel {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid #dedede;
+  border-top: 4px solid #ba0c2f;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.step {
+  display: grid;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #f9e9ed;
+  color: #ba0c2f;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.panelHeader h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.panelHeader p {
+  margin-top: 0.3rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.form label {
+  margin-bottom: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.inputRow {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.inputRow input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #cbd0d7;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #171717;
+  font: inherit;
+}
+
+.inputRow input:focus-visible,
+.inputRow button:focus-visible,
+.accessMessage a:focus-visible {
+  outline: 3px solid rgb(186 12 47 / 35%);
+  outline-offset: 2px;
+}
+
+.inputRow button {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: #ba0c2f;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.inputRow button:hover {
+  background: #960a27;
+  transform: translateY(-1px);
+}
+
+.inputRow .deleteButton {
+  background: #252a34;
+}
+
+.inputRow .deleteButton:hover {
+  background: #11151c;
+}
+
+.hint {
+  margin: 0.6rem 0 0;
+  color: #697180;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.outputHeading {
+  margin: 1.5rem 0 0.55rem;
+  font-size: 0.95rem;
+}
+
+.output {
+  box-sizing: border-box;
+  min-height: 9rem;
+  max-height: 18rem;
+  margin: 0;
+  padding: 0.85rem;
+  overflow: auto;
+  border: 1px solid #dedede;
+  border-radius: 0.45rem;
+  background: #f7f7f8;
+  color: #252a34;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.accessMessage {
+  max-width: 38rem;
+  margin: 3rem auto;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid #dedede;
+  border-top: 4px solid #ba0c2f;
+  border-radius: 0.75rem;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+}
+
+.accessMessage a {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 0.45rem;
+  background: #ba0c2f;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 520px) {
+  .inputRow {
+    flex-direction: column;
+  }
+
+  .inputRow button {
+    width: 100%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .admin {
+    color: #ededed;
+  }
+
+  .panel,
+  .accessMessage {
+    border-color: #343434;
+    border-top-color: #ba0c2f;
+    background: #171717;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 30%);
+  }
+
+  .panelHeader p,
+  .intro > p:last-child,
+  .accessMessage > p:not(.eyebrow) {
+    color: #b6bbc4;
+  }
+
+  .step {
+    background: #3a1c25;
+  }
+
+  .form label,
+  .panelHeader h2,
+  .outputHeading {
+    color: #ededed;
+  }
+
+  .inputRow input {
+    border-color: #50545c;
+    background: #222;
+    color: #ededed;
+  }
+
+  .hint {
+    color: #b6bbc4;
+  }
+
+  .output {
+    border-color: #343434;
+    background: #101010;
+    color: #ededed;
+  }
+}

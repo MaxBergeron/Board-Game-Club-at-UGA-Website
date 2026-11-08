@@ -1,6 +1,5 @@
 import connectMongoDB from "../../../../../config/mongodb";
 import Game from "../../../../../models/gameSchema";
-import PlayLog from "../../../../../models/playLogSchema"
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
 
@@ -34,7 +33,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
     try {
         const { id } = await params;
-        await connectMongoDB();
+        await connectMongoDB();``
 
         const game = await Game.findByIdAndDelete(id);
         return NextResponse.json({ game });
