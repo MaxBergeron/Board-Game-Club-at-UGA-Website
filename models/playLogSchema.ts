@@ -1,7 +1,7 @@
 import mongoose, { Schema, Model, Types } from "mongoose";
 
 export type PlayLogType = {
-  game: Types.ObjectId;
+  game: string;
   userId: string;
   playedAt?: Date;
   playedWith?: string[];
@@ -13,7 +13,7 @@ export type PlayLogDoc = mongoose.HydratedDocument<PlayLogType>;
 
 const playLogSchema = new Schema<PlayLogType>(
   {
-    game: { type: Types.ObjectId, required: true },
+    game: { type: String, required: true },
     userId: { type: String, required: true },
     playedAt: { type: Date, required: false },
     playedWith: { type: [String], required: false },
