@@ -68,16 +68,16 @@ Upload image to `/images/` and link it below:
 ## Progress Summary - **Week #4:**  Monday, November 2nd -  Sunday, November 8th
 
 ** What we completed this week:**  
-- 
--  
+-  Added a page for adding new games to the library and connected it to send requests to the API.
+-  Completed the API endpoints.
+-  Started integrating MongoDB; games can currently be added to the database through the admin view.
 
 ** Issues / blockers encountered:**  
--  
--  
+-  Games are not yet available in the library when the application starts.
 
 ** Goals for next week:**  
--  
--  
+-  Finish connecting the UI to the API.
+-  Integrate account creation and password functionality.
 
 ---
 
