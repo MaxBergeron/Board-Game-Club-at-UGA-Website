@@ -5,7 +5,7 @@ export default function ActivityLog(){
         <div className={styles.outerFlex}>
             <div className={styles.innerFlex}>
                 <div>
-                    <Image src="/bgc-logo.png" alt="Activity being logged" height={125} width={250}/>
+                    <Image src="/bgc-logo.png" alt="Activity being logged" loading="eager" height={125} width={250}/>
                 </div>
                 <div>
                 <ul>
