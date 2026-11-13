@@ -8,8 +8,7 @@ export type GameType = {
   releaseYear: number;
   rating: number;
   weight: number;
-  image?: string;
-  BGGID: number;
+  url?: string;
 };
 
 export type GameDoc = mongoose.HydratedDocument<GameType>;
@@ -23,8 +22,7 @@ const gameSchema = new Schema<GameType>(
     releaseYear: { type: Number, required: true },
     rating: { type: Number, required: true },
     weight: { type: Number, required: true },
-    image: String,
-    BGGID: { type: Number, required: true }
+    url: String,
   },
   { timestamps: true }
 );
