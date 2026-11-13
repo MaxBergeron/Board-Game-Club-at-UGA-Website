@@ -1,0 +1,70 @@
+.notFound {
+  box-sizing: border-box;
+  display: grid;
+  flex: 1 0 auto;
+  width: 100%;
+  padding: 3rem 1.5rem;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgb(186 12 47 / 12%), transparent 55%),
+    #111;
+}
+
+.card {
+  box-sizing: border-box;
+  width: min(100%, 34rem);
+  padding: 3rem 2rem;
+  border: 1px solid #383838;
+  border-top: 5px solid #ba0c2f;
+  border-radius: 0.75rem;
+  background: #1d1d1d;
+  color: #f5f5f5;
+  text-align: center;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 35%);
+}
+
+.code {
+  margin: 0 0 0.5rem;
+  color: #ba0c2f;
+  font-size: clamp(3.5rem, 12vw, 5rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.message {
+  margin: 1rem 0 1.75rem;
+  color: #c7c7c7;
+  line-height: 1.6;
+}
+
+.homeLink {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.4rem;
+  background: #ba0c2f;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.homeLink:hover {
+  background: #8f0924;
+}
+
+.homeLink:focus-visible {
+  outline: 3px solid rgb(186 12 47 / 35%);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 2.5rem 1.25rem;
+  }
+}

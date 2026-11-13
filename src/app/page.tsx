@@ -68,7 +68,7 @@ export default function Home() {
               lineHeight: 1.1,
             }}
           >
-            Welcome to Momentum
+            Welcome to UGA's Board Game Club
           </h1>
 
           <p
