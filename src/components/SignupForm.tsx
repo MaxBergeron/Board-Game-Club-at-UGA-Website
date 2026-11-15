@@ -1,13 +1,14 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { useAuth } from "@/context/auth-provider";
-import { signIn } from "next-auth/react";
+import { useSession } from "next-auth/react";
+import { doCredentialLogin } from "@/actions";
+
 
 const SignupForm = () => {
   const router = useRouter();
-  const { login, authenticate } = useAuth();
-  const [errorMessage, setErrorMessage] = useState<string>("");
+  const { update } = useSession();
+  const [errorMessage] = useState<string>("");
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
 
@@ -33,16 +34,13 @@ const SignupForm = () => {
       const data = await response.json();
 
       if (response.ok) {
-        const result = await signIn("credentials", {
-            email,
-            password,
-            redirect: false,
-        });
+        const result = await doCredentialLogin(formData);
 
       if (result?.error) {
         console.error("Account created, but automatic login failed.");
         return;
       }
+        await update();
         router.push("/");
         router.refresh();
       } else {

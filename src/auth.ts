@@ -6,7 +6,7 @@ import User from "../models/UserSchema";
 import connectMongoDB from "../config/mongodb";
         
 export const {
-  handlers: { GET, POST }, auth, signIn, signOut,} = NextAuth({
+  handlers,auth,signIn,signOut,} = NextAuth({
   ...authConfig,
   providers: [
     CredentialsProvider({
