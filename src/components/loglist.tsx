@@ -1,14 +1,10 @@
+import { JSXElementConstructor, ReactElement, ReactNode, ReactPortal } from "react";
 import ActivityLog from "./activitylog";
 import styles from "./loglist.module.css"
-export default function LogList(){
+export default function LogList(props){
     return(
         <div className={styles.activityGrid}>
-            <ActivityLog/>
-            <ActivityLog/>
-            <ActivityLog/>
-            <ActivityLog/>
-            <ActivityLog/>
-            <ActivityLog/>
+            {props.children}
         </div>
     )
 }
