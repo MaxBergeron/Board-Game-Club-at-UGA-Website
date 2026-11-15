@@ -1,14 +1,18 @@
 "use client";
-
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useAuth } from "../context/auth-provider";
 import styles from "./navbar.module.css";
 import Banner from "./banner";
+import { useSession, signIn, signOut } from "next-auth/react";
+import SignupForm from "./SignupForm";
 
 export default function NavBar() {
-  const { isLoggedIn, login, logout } = useAuth();
+  const router = useRouter();
+  const { status } = useSession();
+  const isLoggedIn = status === "authenticated";
+
   const pathname = usePathname();
 
   return (
@@ -40,9 +44,9 @@ export default function NavBar() {
             <button
               type="button"
               className={styles.authButton}
-              onClick={isLoggedIn ? logout : login}
+              onClick={() => isLoggedIn ? signOut() : router.push("/signup")}
             >
-              {isLoggedIn ? "Logout" : "Login"}
+              {isLoggedIn ? "Logout" : "Sign Up"}
             </button>
           </div>
         </nav>
@@ -50,3 +54,4 @@ export default function NavBar() {
     </>
   );
 }
+

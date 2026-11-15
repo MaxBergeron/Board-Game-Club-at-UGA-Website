@@ -2,12 +2,12 @@
 export type GameData = {
   name: string;
   image: string;
-  minPlayers: number;
-  maxPlayers: number;
-  playTime: number;
+  minNumOfPlayers: number;
+  maxNumOfPlayers: number;
+  playingTime: number;
   weight: number;
   rating: number;
-  yearReleased: number;
+  releaseYear: number;
 };
 
 export async function setFileNames(): Promise<string[]> {
@@ -40,11 +40,11 @@ export async function fetchGameData(filename: string): Promise<GameData> {
   return {
     name: xmlDoc.querySelector('name[type="primary"]')?.getAttribute("value") ?? "Unknown game",
     image: xmlDoc.querySelector("image")?.textContent?.trim() ?? "",
-    minPlayers: getNumericValue(xmlDoc, "minplayers"),
-    maxPlayers: getNumericValue(xmlDoc, "maxplayers"),
-    playTime: getNumericValue(xmlDoc, "playingtime"),
+    minNumOfPlayers: getNumericValue(xmlDoc, "minplayers"),
+    maxNumOfPlayers: getNumericValue(xmlDoc, "maxplayers"),
+    playingTime: getNumericValue(xmlDoc, "playingtime"),
     weight: getNumericValue(xmlDoc, "averageweight"),
     rating: getNumericValue(xmlDoc, "average"),
-    yearReleased: getNumericValue(xmlDoc, "yearpublished"),
+    releaseYear: getNumericValue(xmlDoc, "yearpublished"),
   };
 }

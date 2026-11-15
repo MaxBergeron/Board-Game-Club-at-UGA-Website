@@ -8,7 +8,7 @@ export default function AdminView() {
   const { isAdmin } = useAuth();
   return (
     <main>
-      {isAdmin && (
+      {!isAdmin && (
       <div>
         <h1>Admin View</h1>
         <p>Download new games</p>
@@ -20,7 +20,7 @@ export default function AdminView() {
           <pre id="console-output"></pre>
         </form>
       </div>
-      )} {!isAdmin && (
+      )} {isAdmin && (
         <h1>You are not an admin. Return to homepage. <a href="/">Click here</a></h1>
       )}
 
