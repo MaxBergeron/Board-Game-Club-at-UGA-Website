@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { useSession } from "next-auth/react";
 import { doCredentialLogin } from "@/actions";
-
+import styles from "./auth-form.module.css";
 
 const SignupForm = () => {
   const router = useRouter();
@@ -28,6 +28,7 @@ const SignupForm = () => {
           username,
           email,
           password,
+          isAdmin: false,
         }),
       });
 
@@ -52,31 +53,40 @@ const SignupForm = () => {
   }
 
   return (
-    <>
+    <main className={styles.page}>
+      <section className={styles.card}>
+        <h1 className={styles.heading}>Signup</h1>
+        <form className={styles.form} onSubmit={handleSubmit}>
+          <div className={styles.field}>
+            <label htmlFor="username">Username</label>
+            <input type="text" name="username" id="username" required />
+          </div>
 
-      <h1>Signup</h1>
-      <form onSubmit={handleSubmit}>
-        <div>
-        <label htmlFor="username" >Username</label>
-        <input type="text" name="username" id="username" required />
-        </div>
+          <div className={styles.field}>
+            <label htmlFor="email">Email Address</label>
+            <input type="email" name="email" id="email" required />
+          </div>
 
-        <div className="flex flex-col">
-        <label htmlFor="email"> Email Address </label>
-        <input name="email" id="email" required />
-        </div>
+          <div className={styles.field}>
+            <label htmlFor="password">Password</label>
+            <input type="password" name="password" id="password" required />
+          </div>
 
-        <div>
-        <label htmlFor="password"> Password </label>
-         <input   type="password"  name="password" id="password" required />
-        </div>
-
-        <button type="submit" > Signup </button>
-        {errorMessage && <p className="error">{errorMessage}</p>}
-    </form>
-        Already have an account?
-        <a href="/login">Login</a>
-    </>
+          <button className={styles.button} type="submit">
+            Signup
+          </button>
+        </form>
+        {errorMessage && (
+          <p className={styles.error} role="alert">
+            {errorMessage}
+          </p>
+        )}
+        <p className={styles.prompt}>
+          Already have an account?
+          <a href="/login">Login</a>
+        </p>
+      </section>
+    </main>
   );
 };
 

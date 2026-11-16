@@ -8,6 +8,19 @@ import connectMongoDB from "../config/mongodb";
 export const {
   handlers,auth,signIn,signOut,} = NextAuth({
   ...authConfig,
+  callbacks: {
+    jwt({ token, user }) {
+      if (user) {
+        token.isAdmin = user.isAdmin === true;
+      }
+
+      return token;
+    },
+    session({ session, token }) {
+      session.user.isAdmin = token.isAdmin === true;
+      return session;
+    },
+  },
   providers: [
     CredentialsProvider({
       async authorize(credentials) {
@@ -36,6 +49,7 @@ export const {
                 id: user._id.toString(),
                 name: user.username,
                 email: user.email,
+                isAdmin: user.isAdmin === true,
               };
             } else {
               console.log("Email or Password is not correct");

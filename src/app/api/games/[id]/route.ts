@@ -2,6 +2,7 @@ import connectMongoDB from "../../../../../config/mongodb";
 import Game from "../../../../../models/gameSchema";
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
+import { requireAdmin } from "@/lib/require-admin";
 
 
 
@@ -19,6 +20,9 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
 
 export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
     try {
+        const authError = await requireAdmin();
+        if (authError) return authError;
+
         const { id } = await params;
         await connectMongoDB();
 
@@ -32,6 +36,9 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 
 export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
     try {
+        const authError = await requireAdmin();
+        if (authError) return authError;
+
         const { id } = await params;
         await connectMongoDB();``
 

@@ -5,8 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import styles from "./navbar.module.css";
 import Banner from "./banner";
-import { useSession, signIn, signOut } from "next-auth/react";
-import SignupForm from "./SignupForm";
+import { useSession, signOut } from "next-auth/react";
 
 export default function NavBar() {
   const router = useRouter();
@@ -14,6 +13,15 @@ export default function NavBar() {
   const isLoggedIn = status === "authenticated";
 
   const pathname = usePathname();
+
+  async function handleAuthAction() {
+    if (isLoggedIn) {
+      await signOut({ redirectTo: "/" });
+      return;
+    }
+
+    router.push("/signup");
+  }
 
   return (
     <>
@@ -44,7 +52,7 @@ export default function NavBar() {
             <button
               type="button"
               className={styles.authButton}
-              onClick={() => isLoggedIn ? signOut() : router.push("/signup")}
+              onClick={handleAuthAction}
             >
               {isLoggedIn ? "Logout" : "Sign Up"}
             </button>

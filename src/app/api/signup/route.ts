@@ -12,7 +12,8 @@ export const POST = async (request:NextRequest ) => {
         const newUser = {
             username,
             password: hashedPassword,
-            email
+            email,
+            isAdmin: false,
         }
         await User.create(newUser);
 

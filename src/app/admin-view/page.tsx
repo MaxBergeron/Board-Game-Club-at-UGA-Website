@@ -1,11 +1,15 @@
 "use client"
-import {useAuth} from "@/context/auth-provider";
 import axios from "axios";
 import { XMLParser } from "fast-xml-parser";
+import { useSession } from "next-auth/react";
+import { auth } from "../../auth";
 import styles from "./admin-view.module.css";
 
 export default function AdminView() {
-  const { isAdmin } = useAuth();
+  const { data: session, status } = useSession();
+  const userName = session?.user?.name;
+  const isAdmin = session?.user?.isAdmin;
+  console.log(isAdmin);
   return (
     <main className={styles.admin}>
       {isAdmin && (
