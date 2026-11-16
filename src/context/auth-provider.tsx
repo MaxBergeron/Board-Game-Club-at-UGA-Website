@@ -7,6 +7,8 @@ type AuthContextType = {
   isAdmin: boolean;
   login: () => void;
   logout: () => void;
+  authenticate: () => void;
+  deauthenticate: () => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -17,19 +19,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   function login() {
     setIsLoggedIn(true);
-    setIsAdmin(true);
   }
 
   function logout() {
     setIsLoggedIn(false);
+  }
+
+  function authenticate() {
+    setIsAdmin(true);
+  }
+
+  function deauthenticate() {
     setIsAdmin(false);
   }
+
 
   const value = {
     isLoggedIn,
     isAdmin,
     login,
-    logout
+    logout,
+    authenticate,
+    deauthenticate
   };
 
   return (

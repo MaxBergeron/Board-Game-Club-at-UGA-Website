@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import connectMongoDB from "../../config/mongodb";
 
 const games = [
   {
@@ -68,7 +67,7 @@ export default function Home() {
               lineHeight: 1.1,
             }}
           >
-            Welcome to Momentum
+            Welcome to UGA's Board Game Club
           </h1>
 
           <p
