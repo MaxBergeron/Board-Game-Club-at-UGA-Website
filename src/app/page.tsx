@@ -1,7 +1,6 @@
 "use client"
 import Link from "next/link";
 import Image from "next/image";
-import connectMongoDB from "../../config/mongodb";
 import { useSession } from "next-auth/react";
 
 const games = [
