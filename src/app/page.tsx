@@ -1,5 +1,7 @@
+"use client"
 import Link from "next/link";
 import Image from "next/image";
+import { useSession } from "next-auth/react";
 
 const games = [
   {
@@ -26,6 +28,8 @@ const games = [
 ];
 
 export default function Home() {
+  const {status} = useSession()
+  const isLoggedIn = status === "authenticated"
   return (
     <main
       style={{
@@ -104,7 +108,7 @@ export default function Home() {
             >
               Explore Games
             </Link>
-
+            {isLoggedIn && (
             <Link
               href="/activity-log"
               style={{
@@ -117,7 +121,7 @@ export default function Home() {
               }}
             >
               View Activity
-            </Link>
+            </Link>)}
           </div>
         </div>
       </section>
