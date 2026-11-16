@@ -1,10 +1,10 @@
-.searchAdd{
+.searchAdd {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     margin-block: 10px;
     margin-inline: 1%;
-    height:40px;
+    height: 40px;
 }
 
 .searchAdd button {
@@ -14,63 +14,66 @@
 .loggedIn button {
     border-color: #50545c;
     background-color: #171717;
-    color:#ededed;
+    color: #ededed;
     width: 30%
 }
 
 .loggedIn button:hover {
     border-color: #636873;
     background-color: #272727;
-    color:#ededed;
+    color: #ededed;
 }
 
 .searchBar {
     display: flex;
-    flex-direction:row;
+    flex-direction: row;
     width: 60%;
-    justify-content:left;
-    height:40px;
+    justify-content: left;
+    height: 40px;
 }
 
 .searchBar form {
-    width:100%;
-    height:40px;
+    width: 100%;
+    height: 40px;
 }
 
 .searchBar input {
     width: 80%;
-    height:35px;
+    height: 35px;
     border-top-right-radius: 0%;
     border-bottom-right-radius: 0%;
 }
 
 .searchBar button {
     width: 14%;
-    height:40px;
+    height: 40px;
 }
 
-.newItem{
-     box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 0;
-  width: 100%;
-  min-height: 0;
-  margin: 0;
-  padding: 1.5rem;
-  border: 1px solid #dedede;
-  border-top: 4px solid #ba0c2f;
-  border-radius: 0.75rem;
-  border-color: #343434;
+.newItem {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid #dedede;
+    border-top: 4px solid #ba0c2f;
+    border-radius: 0.75rem;
+    border-color: #343434;
     border-top-color: #ba0c2f;
     background-color: #171717;
     color: #ededed;
     box-shadow: 0 4px 14px rgb(0 0 0 / 30%);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
 }
 
-
-
-
-
+.loggedOut {
+    display: flex;
+    justify-content: center;
+    border: 2px solid;
+    border-color: #ba0c2f;
+    margin: 20px;
+}

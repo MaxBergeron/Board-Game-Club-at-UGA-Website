@@ -198,7 +198,7 @@ export default function ActivityLogPage() {
         </div>
       )}
       {!isLoggedIn && (
-        <div><h1>Must Be Logged In to View Activity Logs</h1></div>
+        <div className="loggedOut"><h1>Must Be Logged In to View Activity Logs</h1></div>
       )}
     </main>
   )
