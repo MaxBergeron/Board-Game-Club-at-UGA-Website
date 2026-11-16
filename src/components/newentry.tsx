@@ -22,7 +22,11 @@ type newEntryProps = {
 
 
 export default function NewEntry(props: newEntryProps) {
+    let date:Date = new Date()
+   
+    let today = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`
     let data: logType
+   
     if (props.currentData != undefined) {
         let current = props.currentData
         data = {
@@ -38,7 +42,7 @@ export default function NewEntry(props: newEntryProps) {
             data = {
                 game: '',
                 userId: '',
-                playedAt: 'MM-DD-YYYY HH:MM AM',
+                playedAt: today,
                 playedWith: [''],
                 notes: '',
                 score: '',
@@ -119,16 +123,15 @@ export default function NewEntry(props: newEntryProps) {
         e.preventDefault()
 
         postlog(formData)
-
+        console.log(formData.playedAt)
         setFormData(
             {
                 game: '',
                 userId: '',
-                playedAt: 'MM-DD-YYYY HH:MM AM',
+                playedAt: today,
                 playedWith: [''],
                 notes: '',
                 score: '',
-
             })
 
     }
@@ -176,17 +179,15 @@ export default function NewEntry(props: newEntryProps) {
     }, [props.gameNames])
 
     return (
-
-        <div >
+        <div>
             <p><i>Refresh page after submitting.</i></p>
             <form onSubmit={handleSubmit} className={style.newItem} action="submit">
                 <div>
                     <label htmlFor="game">Select Game: </label>
                     {gameChoice}
                 </div>
-
                 <div>
-                    <label htmlFor="playedWith">Who did you play with: </label>
+                    <label htmlFor="playedWith">Who did you play with (comma separated): </label>
                     <input
                         type="text"
                         id="playedWith"
@@ -196,18 +197,17 @@ export default function NewEntry(props: newEntryProps) {
                         onChange={handleChange}
                     />
                 </div>
-
                 <div>
                     <label htmlFor="playedAt">When did you play: </label>
                     <input
-                        type="text"
+                        type="date"
                         id="playedAt"
                         name="playedAt"
                         value={formData.playedAt}
                         onChange={handleChange}
+                        
                     />
                 </div>
-
                 <div>
                     <label htmlFor="score">What were the scores: </label>
                     <input
@@ -218,7 +218,6 @@ export default function NewEntry(props: newEntryProps) {
                         onChange={handleChange}
                     />
                 </div>
-
                 <div>
                     <label htmlFor="note">Notes: </label>
                     <textarea
@@ -228,9 +227,7 @@ export default function NewEntry(props: newEntryProps) {
                         onChange={handleChange}
                     />
                 </div>
-
                 <button type="submit">Submit</button>
-
             </form>
         </div>
     )
