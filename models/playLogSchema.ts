@@ -1,12 +1,14 @@
 import mongoose, { Schema, Model, Types } from "mongoose";
 
 export type PlayLogType = {
+  _id?: string,
   game: string;
   userId: string;
-  playedAt?: Date;
-  playedWith?: string[];
+  playedAt: string;
+  playedWith: string[];
   notes?: string;
-  score?: number;
+  score?: string;
+  imageURL?: string;
 };
 
 export type PlayLogDoc = mongoose.HydratedDocument<PlayLogType>;
@@ -15,10 +17,11 @@ const playLogSchema = new Schema<PlayLogType>(
   {
     game: { type: String, required: true },
     userId: { type: String, required: true },
-    playedAt: { type: Date, required: false },
-    playedWith: { type: [String], required: false },
+    playedAt: { type: String, required: true },
+    playedWith: { type: [String], required: true },
     notes: { type: String, required: false },
-    score: { type: Number, required: false },
+    score: { type: String, required: false },
+    imageURL: { type: String, required: false}
   },
   { timestamps: true }
 );
