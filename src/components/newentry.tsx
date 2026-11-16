@@ -1,11 +1,10 @@
 "use client"
 
 
-import React, { createContext, useContext, useState, FormEvent, ChangeEvent } from 'react';
+import React, { useState, FormEvent, ChangeEvent } from 'react';
 import style from './newentry.module.css'
-import { useSearchParams } from 'next/navigation';
 import { PlayLogType } from '../../models/playLogSchema';
-import { PlatformPath } from 'path';
+
 
 
 
@@ -17,12 +16,14 @@ type logType = {
     notes: string,
     score: string,
     imageURL: string
-    log: string
+    
 }
 
 type newEntryProps = {
     gameNames: string[]
+    currentData: PlayLogType | undefined
 }
+
 
 export default function NewEntry (props: newEntryProps) {
     
@@ -35,8 +36,13 @@ export default function NewEntry (props: newEntryProps) {
         notes: '',
         score: '',
         imageURL: '',
-        log: ''
+       
     })
+
+    if(props.currentData != undefined){
+        setFormData
+        ()
+    }
 
     async function postlog(data: PlayLogType) {
         
@@ -99,7 +105,7 @@ export default function NewEntry (props: newEntryProps) {
             notes: '',
             score: '',
             imageURL: '',
-            log: ''
+           
         })
     
     }
@@ -180,17 +186,6 @@ export default function NewEntry (props: newEntryProps) {
             </div>
 
             <div>
-                <label htmlFor="imageURL">URL to thumbnail image:  </label>
-                <input
-                    type="text"
-                    id="imageURL"
-                    name="imageURL"
-                    value={formData.imageURL}
-                    onChange={handleChange}
-                />
-            </div>
-
-            <div>
                 <label htmlFor="note">Notes: </label>
                 <textarea
                     id="note"
@@ -200,7 +195,7 @@ export default function NewEntry (props: newEntryProps) {
                 />
             </div>
 
-            <button type="submit">Add New</button>
+            <button type="submit">Submit</button>
            
         </form>
     </div>

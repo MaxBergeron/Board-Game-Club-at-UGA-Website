@@ -118,7 +118,7 @@ export default function ActivityLogPage() {
     })
 
     gamesUrlsList = games.map((game: GameType) => {
-        return game.url == undefined ? "/bgc-logo.png" : game.url
+        return game.image == undefined ? "/bgc-logo.png" : game.image
       }
     )
 
@@ -143,7 +143,7 @@ export default function ActivityLogPage() {
         {isLoggedIn && isAdding && (
           <div id="popup">
             <div className="newItem">
-              <NewEntry gameNames={gamesNamesList}/>
+              <NewEntry gameNames={gamesNamesList} currentData={undefined}/>
               <button onClick={closePrompt}>Close</button>
             </div>
           </div>

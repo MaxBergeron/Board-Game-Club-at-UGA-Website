@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import styles from "./library.module.css";
+import { GameData } from "./file-parser";
 
 function GameCard({ game }: { game: GameData }) {
   return (
