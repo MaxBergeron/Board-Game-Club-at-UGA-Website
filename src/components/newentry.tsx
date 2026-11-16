@@ -1,12 +1,9 @@
 "use client"
 
 
-import React, { useState, FormEvent, ChangeEvent } from 'react';
+import React, { useState, SubmitEvent, ChangeEvent, useEffect } from 'react';
 import style from './newentry.module.css'
 import { PlayLogType } from '../../models/playLogSchema';
-
-
-
 
 type logType = {
     game: string,
@@ -15,7 +12,6 @@ type logType = {
     playedWith: string[],
     notes: string,
     score: string,
-    imageURL: string
     
 }
 
@@ -26,23 +22,31 @@ type newEntryProps = {
 
 
 export default function NewEntry (props: newEntryProps) {
-    
-    const [formData, setFormData] = useState<logType>(
-    {
-        game: '',
-        userId: '',
-        playedAt: 'MM-DD-YYYY HH:MM AM',
-        playedWith: [''],
-        notes: '',
-        score: '',
-        imageURL: '',
-       
-    })
-
+    let data: logType
     if(props.currentData != undefined){
-        setFormData
-        ()
+        let current = props.currentData
+        data = {
+            game: current.game,
+            userId: current.userId,
+            playedAt: current.playedAt,
+            playedWith: current.playedWith,
+            notes: current.notes == undefined? "" : current.notes,
+            score: current.score == undefined? "" : current.score,
+        }
+    } else {
+        {
+            data = {
+                game: '',
+                userId: '',
+                playedAt: 'MM-DD-YYYY HH:MM AM',
+                playedWith: [''],
+                notes: '',
+                score: '',
+            }
+        }
     }
+
+    const [formData, setFormData] = useState<logType>(data)
 
     async function postlog(data: PlayLogType) {
         
@@ -67,8 +71,8 @@ export default function NewEntry (props: newEntryProps) {
             }
         }
     
-
-        await fetch("/api/play-logs", 
+        if(props.currentData == undefined){
+            await fetch("/api/play-logs", 
             {
                 method: 'POST',
                 headers: {
@@ -84,14 +88,34 @@ export default function NewEntry (props: newEntryProps) {
                         "notes": `${data.notes}`,
                         "score": `${data.score}`,
                         "imageURL": `${data.imageURL}`
-                    })
-
-            }
-        )
+                    }
+                )
+            })
+        } else {
+            await fetch(`/api/play-logs/${props.currentData._id}`, 
+            {
+                method: 'PUT',
+                headers: {
+                    'Accept':'application/json',
+                    'Content-Type':'application/json'
+                },
+                body: JSON.stringify( 
+                    {
+                        "game": `${data.game}`,
+                        "userId": "testUser",
+                        "playedAt": `${data.playedAt}`,
+                        "playedWith": people,
+                        "notes": `${data.notes}`,
+                        "score": `${data.score}`,
+                        "imageURL": `${data.imageURL}`
+                    }
+                )
+            })
+        }
     }
    
 
-    const handleSubmit = (e: FormEvent) => {
+    const handleSubmit = (e: SubmitEvent) => {
         e.preventDefault()
 
          postlog(formData)
@@ -104,7 +128,6 @@ export default function NewEntry (props: newEntryProps) {
             playedWith: [''],
             notes: '',
             score: '',
-            imageURL: '',
            
         })
     
@@ -125,26 +148,36 @@ export default function NewEntry (props: newEntryProps) {
             }));
         }
     };
+let gameChoice
 
-    let gameChoice = (
-        <select
-            id="game"
-            name="game"
-            required
-            value={formData.game}
-            onChange={handleChange}
-        >
-        <option>Select Game</option>
-        {
-            
-            props.gameNames.map((game: string, index: number) => 
-            (<option value={game} key={index}>{game}</option>))
-        }
-        </select>
-    )
+async function getGames(){
+        gameChoice = (
+            <select
+                id="game"
+                name="game"
+                required
+                value={formData.game}
+                onChange={handleChange}
+            >
+            <option>Select Game</option>
+            {
+                
+                props.gameNames.map((game: string, index: number) => 
+                (<option value={game} key={index}>{game}</option>))
+            }
+            </select>
+        )
+    }
+    void getGames()
+
+useEffect(() => {
+    void getGames()
+}, [props.gameNames])
 
     return(
+        
     <div >
+        <p><i>Refresh page after submitting.</i></p>
         <form onSubmit={handleSubmit} className={style.newItem} action="submit">
             <div>
                 <label htmlFor="game">Select Game: </label>
@@ -197,7 +230,7 @@ export default function NewEntry (props: newEntryProps) {
 
             <button type="submit">Submit</button>
            
-        </form>
+        </form> 
     </div>
     )
 

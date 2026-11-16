@@ -15,7 +15,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  //temporarily true
+  const [isAdmin, setIsAdmin] = useState(true);
 
   function login() {
     setIsLoggedIn(true);
