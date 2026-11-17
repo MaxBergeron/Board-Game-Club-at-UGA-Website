@@ -1,14 +1,27 @@
 .searchAdd {
     display: flex;
-    flex-direction: row;
+    align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     margin-block: 10px;
     margin-inline: 1%;
-    height: 40px;
+    min-height: 40px;
 }
 
-.searchAdd button {
-    width: 10%
+.searchAdd h1 {
+    flex: 0 0 auto;
+    margin: 0;
+    font-size: 2rem;
+}
+
+.loggedIn .searchAdd > button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 9rem;
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.4rem;
+    white-space: nowrap;
 }
 
 .loggedIn button {
@@ -26,26 +39,10 @@
 
 .searchBar {
     display: flex;
-    flex-direction: row;
-    width: 60%;
-    justify-content: left;
-    height: 40px;
-}
-
-.searchBar form {
-    width: 100%;
-    height: 40px;
-}
-
-.searchBar input {
-    width: 80%;
-    height: 35px;
-    border-top-right-radius: 0%;
-    border-bottom-right-radius: 0%;
-}
-
-.searchBar button {
-    width: 14%;
+    flex: 1 1 35rem;
+    width: auto;
+    max-width: 35rem;
+    min-width: 0;
     height: 40px;
 }
 
@@ -76,4 +73,21 @@
     border: 2px solid;
     border-color: #ba0c2f;
     margin: 20px;
+}
+
+@media (max-width: 600px) {
+    .searchAdd {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .searchBar {
+        width: 100%;
+        max-width: none;
+        flex: none;
+    }
+
+    .loggedIn .searchAdd > button {
+        align-self: flex-end;
+    }
 }

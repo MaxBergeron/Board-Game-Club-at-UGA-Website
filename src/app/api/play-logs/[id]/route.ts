@@ -27,7 +27,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
         await connectMongoDB();
 
         const body = await request.json();
-        const log = await PlayLog.findByIdAndUpdate(id, body, { new: true });
+        const log = await PlayLog.findByIdAndUpdate(id, body, { returnDocument: "after" });
 
         if (!log) {
             return NextResponse.json({ message: "Activity Log not found" }, { status: 404 });

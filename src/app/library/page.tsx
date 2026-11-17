@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import SearchBar from "@/components/SearchBar";
 import styles from "./library.module.css";
 import { GameData } from "./file-parser";
 
@@ -38,6 +39,7 @@ export default function LibraryPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [sortDescendingDropdown, setSortDescendingDropdown] = useState(false);
   const [sortBy, setSortBy] = useState("name");
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -76,7 +78,12 @@ export default function LibraryPage() {
     };
   }, []);
 
-  const sortedGames = [...games].sort((a, b) => {
+  const searchQuery = search.trim().toLowerCase();
+  const filteredGames = games.filter((game) =>
+    game.name.toLowerCase().includes(searchQuery)
+  );
+
+  const sortedGames = [...filteredGames].sort((a, b) => {
     let comparison = 0;
 
     switch (sortBy) {
@@ -123,6 +130,13 @@ export default function LibraryPage() {
     <main className={styles.library}>
       <div className={styles.toolbar}>
         <h1 className={styles.heading}>Library</h1>
+        <SearchBar
+          className={styles.searchControls}
+          value={search}
+          onChange={setSearch}
+          placeholder="Search games..."
+          label="Search games"
+        />
         <div className={styles.sortControls}>
           <label htmlFor="game-sort">Sort by</label>
           <select

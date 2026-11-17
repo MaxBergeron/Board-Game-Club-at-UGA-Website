@@ -17,8 +17,8 @@ const playLogSchema = new Schema<PlayLogType>(
   {
     game: { type: String, required: true },
     userId: { type: String, required: true },
-    playedAt: { type: String, required: true },
-    playedWith: { type: [String], required: true },
+    playedAt: { type: String, required: false },
+    playedWith: { type: [String], required: false },
     notes: { type: String, required: false },
     score: { type: String, required: false },
     imageURL: { type: String, required: false}

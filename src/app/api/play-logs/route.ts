@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
         await connectMongoDB();
 
         const activityLogs= await PlayLog.find();
-        return NextResponse.json({ activityLogs });
+        return NextResponse.json({ activityLogs }, { status: 200 });
     } catch (error) {
         return NextResponse.json({ error: (error as Error).message }, { status: 500 });
     }
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
         const body = await request.json();
         await connectMongoDB();
         const log = await PlayLog.create(body);
-        return NextResponse.json({ log });
+        return NextResponse.json({ log }, { status: 201 });
     } catch (error) {
         return NextResponse.json({ error: (error as Error).message }, { status: 500 });
     }

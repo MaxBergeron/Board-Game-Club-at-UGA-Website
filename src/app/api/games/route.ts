@@ -1,6 +1,5 @@
 import connectMongoDB from "../../../../config/mongodb";
 import Game from "../../../../models/gameSchema";
-import PlayLog from "../../../../models/playLogSchema"
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
 import { requireAdmin } from "@/lib/require-admin";
