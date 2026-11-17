@@ -1,36 +1,112 @@
-"use client"
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { useSession } from "next-auth/react";
+import { useState, useEffect } from "react";
 
-const games = [
-  {
-    id: 1,
-    title: "Catan",
-    lastPlayed: "October 20, 2026",
-    winner: "Alex",
-    image: "/catan.jpeg",
-  },
-  {
-    id: 2,
-    title: "Codenames",
-    lastPlayed: "October 19, 2026",
-    winner: "Team Blue",
-    image: "/codenames.jpeg",
-  },
-  {
-    id: 3,
-    title: "Ticket to Ride",
-    lastPlayed: "October 18, 2026",
-    winner: "Jordan",
-    image: "/ticket_to_ride.jpeg",
-  },
-];
+interface Game {
+  id: string;
+  name: string;
+  lastPlayed: string;
+  image: string;
+}
+
+interface GameRecord {
+  name: string;
+  image?: string;
+}
+
+interface PlayLog {
+  _id?: string;
+  game: string;
+  playedAt?: string;
+  createdAt?: string;
+  imageURL?: string;
+}
+
+function getPlayLogTimes(log: PlayLog): number {
+  const playedAt = Date.parse(log.playedAt ?? "");
+  if (Number.isFinite(playedAt)) {
+    return playedAt;
+  }
+
+  const createdAt = Date.parse(log.createdAt ?? "");
+  return Number.isFinite(createdAt) ? createdAt : 0;
+}
+
+async function getGamesRecent(): Promise<Game[]> {
+  const [logsResponse, gamesResponse] = await Promise.all([
+    fetch("/api/play-logs", { method: "GET" }),
+    fetch("/api/games", { method: "GET" }),
+  ]);
+  const logsData = await logsResponse.json();
+  const gamesData = await gamesResponse.json();
+
+  if (!logsResponse.ok) {
+    throw new Error(logsData.error);
+  }
+  if (!gamesResponse.ok) {
+    throw new Error(gamesData.error);
+  }
+
+  const playLogs: PlayLog[] = logsData.activityLogs;
+  const gameRecords: GameRecord[] = gamesData.games;
+
+  return [...playLogs]
+    .sort((a, b) => getPlayLogTimes(b) - getPlayLogTimes(a))
+    .slice(0, 3)
+    .map((log, index) => {
+      const catalogGame = gameRecords.find(
+        (game) => game.name.toLowerCase() === log.game.toLowerCase()
+      );
+      const logImage = log.imageURL && log.imageURL !== "undefined"
+        ? log.imageURL
+        : undefined;
+
+      return {
+        id: log._id ?? `${log.game}-${getPlayLogTimes(log)}-${index}`,
+        name: log.game,
+        lastPlayed: log.playedAt || log.createdAt || "Date not recorded",
+        image: catalogGame?.image || "/bgc-logo.png",
+      };
+    });
+}
 
 export default function Home() {
   const {status} = useSession()
   const isLoggedIn = status === "authenticated"
-  return (
+  const [gamesRecent, setGamesRecent] = useState<Game[]>([]);
+  const [isLoadingRecentGames, setIsLoadingRecentGames] = useState(true);
+  const [recentGamesError, setRecentGamesError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    getGamesRecent()
+      .then((data) => {
+        if (!cancelled) {
+          setGamesRecent(data);
+          setRecentGamesError("");
+        }
+      })
+      .catch((error: unknown) => {
+        console.error("Could not load recent games.", error);
+        if (!cancelled) {
+          setRecentGamesError("Recent games could not be loaded.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setIsLoadingRecentGames(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+    return (
     <main
       style={{
         minHeight: "100vh",
@@ -163,7 +239,14 @@ export default function Home() {
             gap: "1.5rem",
           }}
         >
-          {games.map((game) => (
+          {isLoadingRecentGames && <p role="status">Loading recent games...</p>}
+          {!isLoadingRecentGames && recentGamesError && (
+            <p role="alert">{recentGamesError}</p>
+          )}
+          {!isLoadingRecentGames && !recentGamesError && gamesRecent.length === 0 && (
+            <p>No recent game plays yet.</p>
+          )}
+          {gamesRecent.map((game) => (
             <article
               key={game.id}
               style={{
@@ -182,24 +265,21 @@ export default function Home() {
               >
                 <Image
                   src={game.image}
-                  alt={game.title}
+                  alt={game.name}
                   fill
                   sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
                   style={{ objectFit: "cover" }}
+                  unoptimized
                 />
               </div>
 
               <div style={{ padding: "1.5rem" }}>
                 <h3 style={{ fontSize: "1.4rem", marginTop: 0 }}>
-                  {game.title}
+                  {game.name}
                 </h3>
 
                 <p style={{ color: "#cbd5e1", lineHeight: 1.6 }}>
                   Last played: {game.lastPlayed}
-                </p>
-
-                <p style={{ color: "#facc15", fontWeight: 700 }}>
-                  Winner: {game.winner}
                 </p>
               </div>
             </article>

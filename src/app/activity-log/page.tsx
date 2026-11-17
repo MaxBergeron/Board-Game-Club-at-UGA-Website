@@ -3,33 +3,49 @@
 import LogList from "@/components/loglist";
 import "./activity-log.css";
 import NewEntry from "@/components/newentry";
-import { FormEvent, ChangeEvent, useEffect, useState } from "react";
+import SearchBar from "@/components/SearchBar";
+import { useEffect, useState } from "react";
 import { PlayLogType } from "../../../models/playLogSchema";
 import ActivityLog from "@/components/activitylog";
 import { GameData } from "../library/file-parser";
 import { useSession } from "next-auth/react";
 
-type SearchType = {
-  searchTerm: string;
-};
-
 export default function ActivityLogPage() {
   const { data: session, status } = useSession();
   const isLoggedIn = status === "authenticated";
-  const isAdmin = session?.user?.isAdmin === true;
+  const [isAdding, setIsAdding] = useState(false)
+  const { isAdmin } = useAuth()
+  const [logs, setLogs] = useState<PlayLogType[]>([])
+  const [games, setGames] = useState<GameData[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [isLoadingGames, setIsLoadingGames] = useState(true)
+  const [search, setSearch] = useState<string>('')
 
-  const [isAdding, setIsAdding] = useState(false);
-  const [logs, setLogs] = useState<PlayLogType[]>([]);
-  const [games, setGames] = useState<GameData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isLoadingGames, setIsLoadingGames] = useState(true);
-  const [search, setSearch] = useState("");
-  const [searchTerm, setSearchTerm] = useState<SearchType>({
-    searchTerm: "",
-  });
+  const closePrompt = () => {
+    setIsAdding(false)
+  }
 
-  const closePrompt = () => setIsAdding(false);
-  const openPrompt = () => setIsAdding(true);
+  const handleCreatedLog = (log: PlayLogType) => {
+    setLogs((currentLogs) => [log, ...currentLogs])
+    setIsAdding(false)
+  }
+
+  const handleUpdatedLog = (updatedLog: PlayLogType) => {
+    setLogs((currentLogs) => currentLogs.map((log) =>
+      log._id === updatedLog._id ? updatedLog : log
+    ))
+  }
+
+  const handleDeletedLog = (id: string) => {
+    setLogs((currentLogs) => currentLogs.filter((log) => log._id !== id))
+  }
+
+  const openPrompt = () => {
+    setIsAdding(true)
+  }
+
+  let gamesNamesList: string[] = ["games loading. ."]
+  let gamesUrlsList: string[] = ["/bgc-logo.png"]
 
   useEffect(() => {
     let isCancelled = false;
@@ -55,7 +71,10 @@ export default function ActivityLogPage() {
       } catch (e) {
         if (!isCancelled) console.error(e);
       } finally {
-        if (!isCancelled) setIsLoading(false);
+        if (!isCancelled) {
+          setIsLoading(false)
+        }
+
       }
     }
 
@@ -90,93 +109,64 @@ export default function ActivityLogPage() {
     return () => {
       isCancelled = true;
     };
-  }, []);
+  }, [])
 
-  const filteredList = logs.filter((log) => {
-    const term = search.toLowerCase();
+  const searchQuery = search.trim().toLowerCase()
+  const filteredList = logs.filter((log) =>
+    log.game.toLowerCase().includes(searchQuery) ||
+    (log.playedWith ?? []).some((player) => player.toLowerCase().includes(searchQuery)) ||
+    (log.notes ?? "").toLowerCase().includes(searchQuery)
+  )
 
-    return (
-      log.game.toLowerCase().includes(term) ||
-      log.playedAt.toLowerCase().includes(term) ||
-      log.playedWith.some((player) =>
-        player.toLowerCase().includes(term)
-      ) ||
-      (log.notes?.toLowerCase().includes(term) ?? false)
-    );
-  });
 
-  const logList = (
-    <LogList>
-      {filteredList.map((log: PlayLogType, index: number) => (
-        <ActivityLog
-          log={log}
-          key={index}
-          games={games}
-        />
-      ))}
-    </LogList>
-  );
-
-  const gamesNameList = isLoadingGames
-    ? ["Games Loading. ."]
-    : games.map((game) => game.name);
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSearch(searchTerm.searchTerm);
-    setSearchTerm({ searchTerm: "" });
-  };
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-
-    setSearchTerm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
+  let gamesNameList = ["Games Loading. ."]
+  if (isLoadingGames) {
+    gamesNamesList = ["Games Loading. ."]
+  } else {
+    gamesNameList = games.map((game: GameData) => {
+      return game.name
+    })
+  }
 
   return (
     <main>
       {isLoggedIn && (
         <div className="loggedIn">
           <div>
-            <h1>Activity Logger</h1>
-
             <div className="searchAdd">
+              <h1>Activity Log</h1>
               <div className="searchBar">
-                <form onSubmit={handleSubmit}>
-                  <input
-                    onChange={handleChange}
-                    name="searchTerm"
-                    type="text"
-                    value={searchTerm.searchTerm}
-                  />
-                  <button type="submit">Search</button>
-                </form>
+                <SearchBar
+                  value={search}
+                  onChange={setSearch}
+                  placeholder="Search play logs"
+                  label="Search play logs"
+                />
               </div>
-
-              {isAdmin && !isLoadingGames && (
-                <button onClick={openPrompt}>
-                  Add new entry
-                </button>
+              {isLoggedIn && !isLoadingGames && (
+                <button onClick={openPrompt}>Add new entry</button>
               )}
             </div>
-
-            {isAdmin && isAdding && !isLoadingGames && (
+            {isLoggedIn && isAdding && !isLoadingGames && (
               <div id="popup">
                 <div className="newItem">
-                  <NewEntry
-                    gameNames={gamesNameList}
-                    currentData={undefined}
-                  />
+                  <NewEntry gameNames={gamesNameList} currentData={undefined} onSaved={handleCreatedLog} />
                   <button onClick={closePrompt}>Close</button>
                 </div>
               </div>
             )}
           </div>
-
-          {isLoading ? <p>Loading activity logs...</p> : logList}
+          <LogList>
+            {filteredList.map((log: PlayLogType, index: number) => (
+              <ActivityLog
+                log={log}
+                key={log._id ?? index}
+                games={games}
+                onUpdated={handleUpdatedLog}
+                onDeleted={handleDeletedLog}
+              />
+            ))}
+          </LogList>
         </div>
       )}
 

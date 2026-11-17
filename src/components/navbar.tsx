@@ -8,6 +8,11 @@ import Banner from "./banner";
 import { useSession, signOut } from "next-auth/react";
 
 export default function NavBar() {
+  const router = useRouter();
+  const { data: session, status } = useSession();
+  const isLoggedIn = status === "authenticated";
+  const username = session?.user?.name?.trim() || "there";
+
   const pathname = usePathname();
   const { data: session, status } = useSession();
 
@@ -40,6 +45,9 @@ export default function NavBar() {
           </Link>
 
           <div className={styles.links}>
+            {isLoggedIn && (
+              <span className={styles.welcome}>Welcome, {username}</span>
+            )}
             <Link href="/">Home</Link>
             <Link href="/library">Library</Link>
 

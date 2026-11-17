@@ -18,6 +18,7 @@ type logType = {
 type newEntryProps = {
     gameNames: string[]
     currentData: PlayLogType | undefined
+    onSaved: (log: PlayLogType) => void
 }
 
 
@@ -51,6 +52,8 @@ export default function NewEntry(props: newEntryProps) {
     }
 
     const [formData, setFormData] = useState<logType>(data)
+    const [isSaving, setIsSaving] = useState(false)
+    const [saveError, setSaveError] = useState("")
 
     async function postlog(data: PlayLogType) {
 
@@ -76,7 +79,7 @@ export default function NewEntry(props: newEntryProps) {
         }
 
         if (props.currentData == undefined) {
-            await fetch("/api/play-logs",
+            return await fetch("/api/play-logs",
                 {
                     method: 'POST',
                     headers: {
@@ -96,7 +99,7 @@ export default function NewEntry(props: newEntryProps) {
                     )
                 })
         } else {
-            await fetch(`/api/play-logs/${props.currentData._id}`,
+            return await fetch(`/api/play-logs/${props.currentData._id}`,
                 {
                     method: 'PUT',
                     headers: {
@@ -119,21 +122,37 @@ export default function NewEntry(props: newEntryProps) {
     }
 
 
-    const handleSubmit = (e: SubmitEvent) => {
+    const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
+        setIsSaving(true)
+        setSaveError("")
 
-        postlog(formData)
-        console.log(formData.playedAt)
-        setFormData(
-            {
-                game: '',
-                userId: '',
-                playedAt: today,
-                playedWith: [''],
-                notes: '',
-                score: '',
-            })
+        try {
+            const response = await postlog(formData)
+            const result = await response.json()
+            if (!response.ok) {
+                throw new Error(result.error ?? result.message ?? "Could not save the play log.")
+            }
+            if (!result.log) {
+                throw new Error("The server did not return the saved play log.")
+            }
 
+            props.onSaved(result.log)
+            if (props.currentData == undefined) {
+                setFormData({
+                    game: '',
+                    userId: '',
+                    playedAt: today,
+                    playedWith: [''],
+                    notes: '',
+                    score: '',
+                })
+            }
+        } catch (error) {
+            setSaveError(error instanceof Error ? error.message : "Could not save the play log.")
+        } finally {
+            setIsSaving(false)
+        }
     }
 
     const handleChange = (e: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLTextAreaElement> | ChangeEvent<HTMLSelectElement>) => {
@@ -180,7 +199,6 @@ export default function NewEntry(props: newEntryProps) {
 
     return (
         <div>
-            <p><i>Refresh page after submitting.</i></p>
             <form onSubmit={handleSubmit} className={style.newItem} action="submit">
                 <div>
                     <label htmlFor="game">Select Game: </label>
@@ -227,7 +245,8 @@ export default function NewEntry(props: newEntryProps) {
                         onChange={handleChange}
                     />
                 </div>
-                <button type="submit">Submit</button>
+                {saveError && <p role="alert">{saveError}</p>}
+                <button type="submit" disabled={isSaving}>{isSaving ? "Saving..." : "Submit"}</button>
             </form>
         </div>
     )
