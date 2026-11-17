@@ -84,18 +84,25 @@ Upload image to `/images/` and link it below:
 ## Progress Summary - **Final Week:**  Monday, November 9th -  Sunday, November 15th
 
 ** What we completed this week:**  
-- 
--  
+-  Continued development and integration of the My Momentum board-game application.
+-  Implemented user authentication with NextAuth credentials and MongoDB.
+-  Worked on the signup and login functionality, including password hashing with bcrypt.
+-  Developed the Account page to display account-related information.
+-  Implemented and refined Activity Logger functionality, including viewing, adding, editing, deleting, and searching game-play logs.
+-  Connected game and play-log functionality to MongoDB through API routes.
+-  Added admin access checks to game update and delete routes.
+-  Fixed TypeScript and build issues during final integration.
+-  Successfully ran npm run build and verified that the application compiled and generated its routes.
 
 ** Issues / blockers encountered:**  
--  
--  
+-  Encountered and resolved image path issues when displaying public assets.
+-  No major blockers remained.
 
 ** Video preparation plans:**  
--  
+-  Video completed
 -  
 ** Presentation preparation plans:**  
--  
--  
+-  Complete final project review and submission preperation.
+-  Presentation is compplete
 ---
 

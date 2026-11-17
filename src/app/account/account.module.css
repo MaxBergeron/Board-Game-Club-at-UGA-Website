@@ -1,0 +1,162 @@
+.container {
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #eef2ff, #f8f9ff, #e8eaff);
+}
+
+.accountCard {
+  width: 100%;
+  max-width: 650px;
+  padding: 40px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(35, 40, 100, 0.1);
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #6265b5;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.backLink:hover {
+  color: #42458f;
+  text-decoration: underline;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  color: #24264b;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.header p {
+  margin: 0;
+  color: #77798d;
+  font-size: 15px;
+}
+
+.profileSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.avatar {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7779d9, #a5a6ef);
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.profileText h2 {
+  margin: 0 0 6px;
+  color: #292b50;
+  font-size: 22px;
+}
+
+.profileText p {
+  margin: 0;
+  color: #85869a;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.divider {
+  height: 1px;
+  margin: 15px 0 25px;
+  background: #e9e9f1;
+}
+
+.detailsSection h3 {
+  margin: 0 0 18px;
+  color: #292b50;
+  font-size: 18px;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 0;
+  border-bottom: 1px solid #eeeeF4;
+}
+
+.label {
+  color: #85869a;
+  font-size: 14px;
+}
+
+.value {
+  color: #333550;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.activityButton {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: #6265b5;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.activityButton:hover {
+  background: #484b98;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 30px 15px;
+  }
+
+  .accountCard {
+    padding: 25px 20px;
+  }
+
+  .header h1 {
+    font-size: 25px;
+  }
+
+  .detailRow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .value {
+    text-align: left;
+  }
+}

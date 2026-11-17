@@ -1,5 +1,5 @@
 "use client";
-import { useRouter } from "next/navigation";
+
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -8,24 +8,20 @@ import Banner from "./banner";
 import { useSession, signOut } from "next-auth/react";
 
 export default function NavBar() {
-  const router = useRouter();
-  const { status } = useSession();
-  const isLoggedIn = status === "authenticated";
-
   const pathname = usePathname();
+  const { data: session, status } = useSession();
 
-  async function handleAuthAction() {
-    if (isLoggedIn) {
-      await signOut({ redirectTo: "/" });
-      return;
-    }
+  const isLoggedIn = status === "authenticated";
+  const username = session?.user?.name || "User";
 
-    router.push("/signup");
+  async function handleLogout() {
+    await signOut({ redirectTo: "/" });
   }
 
   return (
     <>
       {pathname === "/" && <Banner />}
+
       <header className={styles.header}>
         <nav className={styles.navbar}>
           <Link href="/" className={styles.brand}>
@@ -47,19 +43,31 @@ export default function NavBar() {
             <Link href="/">Home</Link>
             <Link href="/library">Library</Link>
 
-            {isLoggedIn && <Link href="/activity-log">Activity Log</Link>}
+            {isLoggedIn && (
+              <>
+                <Link href="/activity-log">Activity Log</Link>
+                <Link href="/account">My Account</Link>
+                <span>Welcome, {username}</span>
 
-            <button
-              type="button"
-              className={styles.authButton}
-              onClick={handleAuthAction}
-            >
-              {isLoggedIn ? "Logout" : "Sign Up"}
-            </button>
+                <button
+                  type="button"
+                  className={styles.authButton}
+                  onClick={handleLogout}
+                >
+                  Logout
+                </button>
+              </>
+            )}
+
+            {!isLoggedIn && (
+              <>
+                <Link href="/login">Login</Link>
+                <Link href="/signup">Signup</Link>
+              </>
+            )}
           </div>
         </nav>
       </header>
     </>
   );
 }
-
