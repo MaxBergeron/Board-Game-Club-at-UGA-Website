@@ -1,6 +1,7 @@
-"use client"
+"use client";
+
 import LogList from "@/components/loglist";
-import "./activity-log.css"
+import "./activity-log.css";
 import NewEntry from "@/components/newentry";
 import SearchBar from "@/components/SearchBar";
 import { useEffect, useState } from "react";
@@ -8,10 +9,9 @@ import { PlayLogType } from "../../../models/playLogSchema";
 import ActivityLog from "@/components/activitylog";
 import { GameData } from "../library/file-parser";
 import { useSession } from "next-auth/react";
-import { useAuth } from "@/context/auth-provider";
 
 export default function ActivityLogPage() {
-  const { status } = useSession()
+  const { data: session, status } = useSession();
   const isLoggedIn = status === "authenticated";
   const [isAdding, setIsAdding] = useState(false)
   const { isAdmin } = useAuth()
@@ -51,29 +51,25 @@ export default function ActivityLogPage() {
     let isCancelled = false;
 
     async function loadLogs() {
-
       try {
-        const response = await fetch("/api/play-logs",
-          {
-            method: 'GET',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-          })
-        const data = await response.json()
+        const response = await fetch("/api/play-logs", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+
+        const data = await response.json();
+
         if (!response.ok) {
           throw new Error(data.error);
         }
 
-        const getLogs = await Promise.all(data.activityLogs.map((log: PlayLogType) => log))
         if (!isCancelled) {
-          setLogs(getLogs)
+          setLogs(data.activityLogs);
         }
-
       } catch (e) {
-        if (!isCancelled) {
-          console.error(e)
-        }
+        if (!isCancelled) console.error(e);
       } finally {
         if (!isCancelled) {
           setIsLoading(false)
@@ -82,39 +78,33 @@ export default function ActivityLogPage() {
       }
     }
 
-    void loadLogs();
-
     async function getGameList() {
       try {
-        const response = await fetch("/api/games",
-          {
-            method: "GET",
-            headers: {
-              'Content-Type': 'application/json'
-            }
-          }
-        )
-        const data = await response.json()
+        const response = await fetch("/api/games", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+
+        const data = await response.json();
+
         if (!response.ok) {
-          throw new Error(data.error)
+          throw new Error(data.error);
         }
 
-        const getGames = await Promise.all(data.games.map((game: GameData) => game))
         if (!isCancelled) {
-          setGames(getGames)
+          setGames(data.games);
         }
       } catch (e) {
-        if (!isCancelled) {
-          console.error(e)
-        }
+        if (!isCancelled) console.error(e);
       } finally {
-        if (!isCancelled) {
-          setIsLoadingGames(false)
-        }
+        if (!isCancelled) setIsLoadingGames(false);
       }
-
     }
-    void getGameList()
+
+    void loadLogs();
+    void getGameList();
 
     return () => {
       isCancelled = true;
@@ -179,9 +169,12 @@ export default function ActivityLogPage() {
           </LogList>
         </div>
       )}
-      {!isLoggedIn && (
-        <div className="loggedOut"><h1>Must Be Logged In to View Activity Logs</h1></div>
+
+      {!isLoggedIn && status !== "loading" && (
+        <div className="loggedOut">
+          <h1>Must Be Logged In to View Activity Logs</h1>
+        </div>
       )}
     </main>
-  )
+  );
 }

@@ -6,7 +6,7 @@ import { requireAdmin } from "@/lib/require-admin";
 
 
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
         const { id } = await params;
         await connectMongoDB();
@@ -18,7 +18,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     }
 }
 
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
         const authError = await requireAdmin();
         if (authError) return authError;
@@ -34,13 +34,13 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     }
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
         const authError = await requireAdmin();
         if (authError) return authError;
 
         const { id } = await params;
-        await connectMongoDB();``
+        await connectMongoDB();
 
         const game = await Game.findByIdAndDelete(id);
         return NextResponse.json({ game });
