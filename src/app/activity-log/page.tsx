@@ -2,17 +2,13 @@
 import LogList from "@/components/loglist";
 import "./activity-log.css"
 import NewEntry from "@/components/newentry";
-import SearchBar from "@/components/searchbar";
-import { SubmitEvent, ChangeEvent, useEffect, useState } from "react";
+import SearchBar from "@/components/SearchBar";
+import { useEffect, useState } from "react";
 import { PlayLogType } from "../../../models/playLogSchema";
 import ActivityLog from "@/components/activitylog";
 import { GameData } from "../library/file-parser";
 import { useSession } from "next-auth/react";
 import { useAuth } from "@/context/auth-provider";
-
-type SearchType = {
-  searchTerm: string
-}
 
 export default function ActivityLogPage() {
   const { status } = useSession()
@@ -24,10 +20,24 @@ export default function ActivityLogPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [isLoadingGames, setIsLoadingGames] = useState(true)
   const [search, setSearch] = useState<string>('')
-  const [searchTerm, setSearchTerm] = useState<SearchType>({ searchTerm: '' })
 
   const closePrompt = () => {
     setIsAdding(false)
+  }
+
+  const handleCreatedLog = (log: PlayLogType) => {
+    setLogs((currentLogs) => [log, ...currentLogs])
+    setIsAdding(false)
+  }
+
+  const handleUpdatedLog = (updatedLog: PlayLogType) => {
+    setLogs((currentLogs) => currentLogs.map((log) =>
+      log._id === updatedLog._id ? updatedLog : log
+    ))
+  }
+
+  const handleDeletedLog = (id: string) => {
+    setLogs((currentLogs) => currentLogs.filter((log) => log._id !== id))
   }
 
   const openPrompt = () => {
@@ -66,7 +76,6 @@ export default function ActivityLogPage() {
         }
       } finally {
         if (!isCancelled) {
-          setSearch("")
           setIsLoading(false)
         }
 
@@ -112,36 +121,12 @@ export default function ActivityLogPage() {
     };
   }, [])
 
-  let logList
-  let filteredList = logs
-
-  const filterList = () => {
-    filteredList = logs.filter((log) => {
-      if (log.game.toLowerCase().indexOf(search) != -1) {
-        return true
-      }
-      if (log.playedAt.toLowerCase().indexOf(search) != -1) {
-        return true
-      }
-      for (let player of log.playedWith) {
-        if (player.toLowerCase().indexOf(search) != -1) {
-          return true
-        }
-      }
-      if (log.notes === undefined ? false : log.notes.indexOf(search) != -1) {
-        return true
-      }
-    })
-    logList = (
-      <LogList>
-        {
-          filteredList.map((log: PlayLogType, index: number) =>
-            (<ActivityLog log={log} key={index} games={games} />))
-        }
-      </LogList>
-    )
-  }
-  void filterList()
+  const searchQuery = search.trim().toLowerCase()
+  const filteredList = logs.filter((log) =>
+    log.game.toLowerCase().includes(searchQuery) ||
+    (log.playedWith ?? []).some((player) => player.toLowerCase().includes(searchQuery)) ||
+    (log.notes ?? "").toLowerCase().includes(searchQuery)
+  )
 
 
   let gamesNameList = ["Games Loading. ."]
@@ -153,48 +138,45 @@ export default function ActivityLogPage() {
     })
   }
 
-  const handleSubmit = (e: SubmitEvent) => {
-    e.preventDefault()
-    setSearch(searchTerm.searchTerm)
-    filterList()
-    setSearchTerm({ searchTerm: '' })
-  }
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target
-    setSearchTerm((prev) => ({
-      ...prev,
-      [name]: [value],
-    }))
-  }
-
   return (
     <main>
       {isLoggedIn && (
         <div className="loggedIn">
           <div>
-            <h1>Activity Logger</h1>
             <div className="searchAdd">
+              <h1>Activity Log</h1>
               <div className="searchBar">
-                <form onSubmit={handleSubmit}>
-                  <input onChange={handleChange} name="searchTerm" type="text" value={searchTerm.searchTerm} />
-                  <button type="submit">Search</button>
-                </form>
+                <SearchBar
+                  value={search}
+                  onChange={setSearch}
+                  placeholder="Search play logs"
+                  label="Search play logs"
+                />
               </div>
-              {isAdmin && !isLoadingGames && (
+              {isLoggedIn && !isLoadingGames && (
                 <button onClick={openPrompt}>Add new entry</button>
               )}
             </div>
-            {isAdmin && isAdding && !isLoadingGames && (
+            {isLoggedIn && isAdding && !isLoadingGames && (
               <div id="popup">
                 <div className="newItem">
-                  <NewEntry gameNames={gamesNameList} currentData={undefined} />
+                  <NewEntry gameNames={gamesNameList} currentData={undefined} onSaved={handleCreatedLog} />
                   <button onClick={closePrompt}>Close</button>
                 </div>
               </div>
             )}
           </div>
-          {logList}
+          <LogList>
+            {filteredList.map((log: PlayLogType, index: number) => (
+              <ActivityLog
+                log={log}
+                key={log._id ?? index}
+                games={games}
+                onUpdated={handleUpdatedLog}
+                onDeleted={handleDeletedLog}
+              />
+            ))}
+          </LogList>
         </div>
       )}
       {!isLoggedIn && (

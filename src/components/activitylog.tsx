@@ -9,7 +9,8 @@ import NewEntry from "./newentry";
 type propsType = {
     log:PlayLogType,
     games: GameData[]
-    key: number
+    onUpdated: (log: PlayLogType) => void
+    onDeleted: (id: string) => void
 }
 
 export default function ActivityLog(props: propsType){
@@ -17,15 +18,34 @@ export default function ActivityLog(props: propsType){
     const [isLoadingGames, setIsLoadingGames] = useState(true)
     const { isAdmin } = useAuth();
     const [isEditing, setIsEditing] = useState(false)
+    const [deleteError, setDeleteError] = useState("")
 
-    const deleteOnClick = () => {
-        const response = fetch(`/api/play-logs/${props.log._id}`, {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json"
-          },
-        });
-        
+    const deleteOnClick = async () => {
+        const prompt = window.confirm("Are you sure you want to delete this entry?");
+        if(!prompt){
+            return
+        }
+        if (!props.log._id) {
+            setDeleteError("Could not delete the play log because it has no ID.")
+            return
+        }
+
+        setDeleteError("")
+        try {
+            const response = await fetch(`/api/play-logs/${props.log._id}`, {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+            })
+            const result = await response.json()
+            if (!response.ok) {
+                throw new Error(result.error ?? result.message ?? "Could not delete the play log.")
+            }
+            props.onDeleted(props.log._id)
+        } catch (error) {
+            setDeleteError(error instanceof Error ? error.message : "Could not delete the play log.")
+        }
     }
     const editOnClick = () => {
         if(isEditing){
@@ -55,15 +75,22 @@ export default function ActivityLog(props: propsType){
                 </div>
                 <div>
                     {isEditing && (
-                        <NewEntry gameNames={gameNames} currentData={currLog}/>
+                        <NewEntry
+                            gameNames={gameNames}
+                            currentData={currLog}
+                            onSaved={(log) => {
+                                props.onUpdated(log)
+                                setIsEditing(false)
+                            }}
+                        />
                    )}
                    {!isEditing && (
                         <ul>
                             <li>Game Name: {props.log.game}</li>
-                            <li>People Who Played: {props.log.playedWith?.join(", ")}</li>
-                            <li>Optional Time: {props.log.playedAt}</li>
-                            <li>Optional Scores: {props.log.score}</li>
-                            <li>Optional Note: {props.log.notes}</li>
+                            <li>Played with: {props.log.playedWith?.length === 0 ? "N/A" : props.log.playedWith?.join(", ")}</li>
+                            <li>Played on: {props.log.playedAt}</li>
+                            <li>Scores: {props.log.score}</li>
+                            <li>Notes: {props.log.notes}</li>
                         </ul>
                    )}
                 </div>
@@ -73,6 +100,7 @@ export default function ActivityLog(props: propsType){
                 {isEditing && isAdmin && (<button onClick={() => editOnClick()}>Close Editing</button>)}
                 {isAdmin && (<button onClick={deleteOnClick}className={styles.deleteButton} >Delete Entry</button>)}
             </div>
+            {deleteError && <p role="alert">{deleteError}</p>}
         </div>
     )
 }

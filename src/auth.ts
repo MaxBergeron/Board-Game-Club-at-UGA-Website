@@ -34,11 +34,9 @@ export const {
         try {
           await connectMongoDB();
 
-          // Find the user in MongoDB
           const user = await User.findOne({ email });
 
           if (user) {
-            // Compare password with stored hashed password
             const isMatch = await bcrypt.compare(
               password,
               user.password

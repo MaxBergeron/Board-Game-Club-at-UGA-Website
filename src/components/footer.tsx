@@ -29,6 +29,5 @@ export function CopyrightYear() {
     setYear(new Date().getFullYear());
   }, []);
 
-  // Return a fallback or null during server prerendering to avoid hydration mismatches
   return <span>{year ?? "2026"}</span>; 
 }
