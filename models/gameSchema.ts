@@ -9,6 +9,7 @@ export type GameType = {
   rating: number;
   weight: number;
   image?: string;
+  BGGID?: number;
 };
 
 export type GameDoc = mongoose.HydratedDocument<GameType>;
@@ -23,8 +24,14 @@ const gameSchema = new Schema<GameType>(
     rating: { type: Number, required: true },
     weight: { type: Number, required: true },
     image: String,
+    BGGID: Number,
   },
   { timestamps: true }
+);
+
+gameSchema.index(
+  { BGGID: 1 },
+  { unique: true, partialFilterExpression: { BGGID: { $type: "number" } } }
 );
 
 export const Game: Model<GameType> =

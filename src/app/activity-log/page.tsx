@@ -14,7 +14,7 @@ export default function ActivityLogPage() {
   const { data: session, status } = useSession();
   const isLoggedIn = status === "authenticated";
   const [isAdding, setIsAdding] = useState(false)
-  const { isAdmin } = useAuth()
+  const isAdmin = session?.user?.isAdmin === true;
   const [logs, setLogs] = useState<PlayLogType[]>([])
   const [games, setGames] = useState<GameData[]>([])
   const [isLoading, setIsLoading] = useState(true)
