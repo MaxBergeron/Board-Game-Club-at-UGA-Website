@@ -155,6 +155,7 @@ The project should now be running at:
 | ----------- | ----------------------- | -------------------------- |
 | GET/POST    | /api/auth/[,,,nextauth] | Authentication(internal)   |
 | POST        | /api/games              | Create a new game          |
+| POST        | /api/games/import       | Import up to 20 BGG games (admin only) |
 | GET         | /api/games              | Get all games              |
 | GET         | /api/games/[id]         | Get game by ID             |
 | PUT         | /api/games/[id]         | Update game by ID          |

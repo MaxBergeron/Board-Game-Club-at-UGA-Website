@@ -2,22 +2,19 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import styles from "./navbar.module.css";
 import Banner from "./banner";
 import { useSession, signOut } from "next-auth/react";
 
 export default function NavBar() {
   const router = useRouter();
+  const pathname = usePathname();
+
   const { data: session, status } = useSession();
+
   const isLoggedIn = status === "authenticated";
   const username = session?.user?.name?.trim() || "there";
-
-  const pathname = usePathname();
-  const { data: session, status } = useSession();
-
-  const isLoggedIn = status === "authenticated";
-  const username = session?.user?.name || "User";
 
   async function handleLogout() {
     await signOut({ redirectTo: "/" });

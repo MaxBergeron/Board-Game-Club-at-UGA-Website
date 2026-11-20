@@ -101,7 +101,8 @@
   gap: 0.65rem;
 }
 
-.inputRow input {
+.inputRow input,
+.inputRow textarea {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -111,6 +112,11 @@
   background: #fff;
   color: #171717;
   font: inherit;
+}
+
+.inputRow textarea {
+  min-height: 7rem;
+  resize: vertical;
 }
 
 .inputRow input:focus-visible,
@@ -238,7 +244,8 @@
     color: #ededed;
   }
 
-  .inputRow input {
+  .inputRow input,
+  .inputRow textarea {
     border-color: #50545c;
     background: #222;
     color: #ededed;
@@ -254,4 +261,3 @@
     color: #ededed;
   }
 }
-
