@@ -52,7 +52,7 @@ export default function ActivityLogPage() {
 
     async function loadLogs() {
       try {
-        const response = await fetch("/api/play-logs", {
+        const response = await fetch("/api/play-logs?mine=true", {
           method: "GET",
           headers: {
             "Content-Type": "application/json",

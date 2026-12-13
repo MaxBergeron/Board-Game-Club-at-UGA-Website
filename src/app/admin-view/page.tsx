@@ -2,14 +2,67 @@
 import axios from "axios";
 import { XMLParser } from "fast-xml-parser";
 import { useSession } from "next-auth/react";
-import { auth } from "../../auth";
+import { useEffect, useState } from "react";
 import styles from "./admin-view.module.css";
 
+type RecentLog = {
+  _id?: string;
+  game: string;
+  userId: string;
+  playedAt?: string;
+  createdAt?: string;
+};
+
+function formatAddedDate(value?: string) {
+  const timestamp = value ? Date.parse(value) : NaN;
+  return Number.isFinite(timestamp)
+    ? new Date(timestamp).toLocaleDateString()
+    : "Date unavailable";
+}
+
 export default function AdminView() {
-  const { data: session, status } = useSession();
-  const userName = session?.user?.name;
-  const isAdmin = session?.user?.isAdmin;
-  console.log(isAdmin);
+  const { data: session } = useSession();
+  const isAdmin = session?.user?.isAdmin === true;
+  const [recentLogs, setRecentLogs] = useState<RecentLog[]>([]);
+  const [isLoadingRecentLogs, setIsLoadingRecentLogs] = useState(true);
+  const [recentLogsError, setRecentLogsError] = useState("");
+
+  useEffect(() => {
+    if (!isAdmin) return;
+
+    let cancelled = false;
+
+    async function loadRecentLogs() {
+      try {
+        const response = await fetch("/api/play-logs?recent=100");
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error ?? "Could not load recent activity logs.");
+        }
+
+        if (!cancelled) {
+          setRecentLogs(data.activityLogs);
+          setRecentLogsError("");
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setRecentLogsError(
+            error instanceof Error ? error.message : "Could not load recent activity logs."
+          );
+        }
+      } finally {
+        if (!cancelled) setIsLoadingRecentLogs(false);
+      }
+    }
+
+    void loadRecentLogs();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdmin]);
+
   return (
     <main className={styles.admin}>
       {isAdmin && (
@@ -69,7 +122,40 @@ export default function AdminView() {
                 <pre id="delete-console-output" className={styles.output} aria-live="polite"></pre>
               </form>
             </section>
+
           </div>
+
+          <section className={`${styles.panel} ${styles.recentLogsPanel}`} aria-labelledby="recent-logs-heading">
+            <div className={styles.panelHeader}>
+              <span className={styles.step}>03</span>
+              <div>
+                <h2 id="recent-logs-heading">Recent activity logs</h2>
+                <p>The 100 most recently submitted play logs.</p>
+              </div>
+            </div>
+
+            {isLoadingRecentLogs && (
+              <p className={styles.hint} role="status">Loading recent logs...</p>
+            )}
+            {recentLogsError && <p className={styles.error} role="alert">{recentLogsError}</p>}
+            {!isLoadingRecentLogs && !recentLogsError && recentLogs.length === 0 && (
+              <p className={styles.hint}>No activity logs have been submitted yet.</p>
+            )}
+            {!recentLogsError && recentLogs.length > 0 && (
+              <ul className={styles.recentLogList} aria-label="100 most recent activity logs">
+                {recentLogs.map((log, index) => (
+                  <li className={styles.recentLog} key={log._id ?? `${log.userId}-${index}`}>
+                    <span className={styles.recentLogGame}>{log.game}</span>
+                    <span className={styles.recentLogMeta}>
+                      {log.userId}
+                      {" · "}
+                      {formatAddedDate(log.createdAt ?? log.playedAt)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </>
       )}
       {!isAdmin && (

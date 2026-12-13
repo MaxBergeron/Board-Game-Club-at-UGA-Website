@@ -182,6 +182,50 @@
   overflow-wrap: anywhere;
 }
 
+.recentLogsPanel {
+  margin-top: 1.5rem;
+}
+
+.recentLogList {
+  max-height: min(18rem, 40vh);
+  margin: 0;
+  padding: 0 0.25rem 0 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-gutter: stable;
+}
+
+.recentLog {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid #e6e7e9;
+}
+
+.recentLogGame {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recentLogMeta {
+  flex: 0 0 auto;
+  color: #697180;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.error {
+  color: #ba0c2f;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .accessMessage {
   max-width: 38rem;
   margin: 3rem auto;
@@ -259,5 +303,13 @@
     border-color: #343434;
     background: #101010;
     color: #ededed;
+  }
+
+  .recentLog {
+    border-bottom-color: #343434;
+  }
+
+  .recentLogMeta {
+    color: #b6bbc4;
   }
 }
