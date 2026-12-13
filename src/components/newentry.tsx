@@ -1,7 +1,7 @@
 "use client"
 
 
-import React, { useState, SubmitEvent, ChangeEvent, useEffect } from 'react';
+import React, { useState, SubmitEvent, ChangeEvent } from 'react';
 import style from './newentry.module.css'
 import { PlayLogType } from '../../models/playLogSchema';
 
@@ -52,6 +52,10 @@ export default function NewEntry(props: newEntryProps) {
     }
 
     const [formData, setFormData] = useState<logType>(data)
+    const [isCustomGame, setIsCustomGame] = useState(
+        props.currentData != undefined &&
+        !props.gameNames.includes(props.currentData.game)
+    )
     const [isSaving, setIsSaving] = useState(false)
     const [saveError, setSaveError] = useState("")
 
@@ -147,6 +151,7 @@ export default function NewEntry(props: newEntryProps) {
                     notes: '',
                     score: '',
                 })
+                setIsCustomGame(false)
             }
         } catch (error) {
             setSaveError(error instanceof Error ? error.message : "Could not save the play log.")
@@ -157,6 +162,29 @@ export default function NewEntry(props: newEntryProps) {
 
     const handleChange = (e: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLTextAreaElement> | ChangeEvent<HTMLSelectElement>) => {
         const { name, value } = e.target;
+        if (name == "game") {
+            if (value == "__other") {
+                setIsCustomGame(true)
+                setFormData((prev) => ({
+                    ...prev,
+                    game: "",
+                }))
+            } else {
+                setIsCustomGame(false)
+                setFormData((prev) => ({
+                    ...prev,
+                    game: value,
+                }))
+            }
+            return
+        }
+        if (name == "customGame") {
+            setFormData((prev) => ({
+                ...prev,
+                game: value,
+            }))
+            return
+        }
         if (name == "playedWith") {
             setFormData((prev) => ({
                 ...prev,
@@ -170,40 +198,40 @@ export default function NewEntry(props: newEntryProps) {
             }));
         }
     };
-    let gameChoice
-
-    async function getGames() {
-        let gameList = props.gameNames.toSorted()
-
-        gameChoice = (
-            <select
-                id="game"
-                name="game"
-                required
-                value={formData.game}
-                onChange={handleChange}
-            >
-                <option>Select Game</option>
-                {
-                    gameList.map((game: string, index: number) =>
-                        (<option value={game} key={index}>{game}</option>))
-                }
-            </select>
-        )
-    }
-    void getGames()
-
-    useEffect(() => {
-        void getGames()
-    }, [props.gameNames])
+    const gameList = props.gameNames.toSorted()
 
     return (
         <div>
             <form onSubmit={handleSubmit} className={style.newItem} action="submit">
                 <div>
                     <label htmlFor="game">Select Game: </label>
-                    {gameChoice}
+                    <select
+                        id="game"
+                        name="game"
+                        required
+                        value={isCustomGame ? "__other" : formData.game}
+                        onChange={handleChange}
+                    >
+                        <option value="">Select Game</option>
+                        {gameList.map((game: string, index: number) =>
+                            (<option value={game} key={index}>{game}</option>)
+                        )}
+                        <option value="__other">Game not listed</option>
+                    </select>
                 </div>
+                {isCustomGame && (
+                    <div>
+                        <label htmlFor="customGame">Name of game: </label>
+                        <input
+                            type="text"
+                            id="customGame"
+                            name="customGame"
+                            required
+                            value={formData.game}
+                            onChange={handleChange}
+                        />
+                    </div>
+                )}
                 <div>
                     <label htmlFor="playedWith">Who did you play with (comma separated): </label>
                     <input

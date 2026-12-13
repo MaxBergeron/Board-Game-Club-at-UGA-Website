@@ -2,6 +2,7 @@ import connectMongoDB from "../../../../config/mongodb";
 import PlayLog from "../../../../models/playLogSchema";
 import { NextResponse, NextRequest } from "next/server";
 import { auth } from "@/auth";
+import User from "../../../../models/UserSchema";
 
 export async function GET(request: NextRequest) {
     try {
@@ -31,6 +32,15 @@ export async function POST(request: NextRequest) {
         const body = await request.json();
 
         await connectMongoDB();
+        const user = await User.findOne({ email: session.user.email }).select("username");
+        if (!user) {
+            return NextResponse.json(
+                { error: "Your account could not be found." },
+                { status: 404 }
+            );
+        }
+
+        body.userId = user.username;
         const log = await PlayLog.create(body);
         return NextResponse.json({ log }, { status: 201 });
     } catch (error) {

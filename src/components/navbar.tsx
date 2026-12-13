@@ -2,19 +2,18 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import styles from "./navbar.module.css";
 import Banner from "./banner";
 import { useSession, signOut } from "next-auth/react";
 
 export default function NavBar() {
-  const router = useRouter();
   const pathname = usePathname();
 
   const { data: session, status } = useSession();
 
   const isLoggedIn = status === "authenticated";
-  const username = session?.user?.name?.trim() || "there";
+  const isAdmin = session?.user?.isAdmin === true;
 
   async function handleLogout() {
     await signOut({ redirectTo: "/" });
@@ -42,9 +41,6 @@ export default function NavBar() {
           </Link>
 
           <div className={styles.links}>
-            {isLoggedIn && (
-              <span className={styles.welcome}>Welcome, {username}</span>
-            )}
             <Link href="/">Home</Link>
             <Link href="/library">Library</Link>
 
@@ -52,7 +48,7 @@ export default function NavBar() {
               <>
                 <Link href="/activity-log">Activity Log</Link>
                 <Link href="/account">My Account</Link>
-                <span>Welcome, {username}</span>
+                {isAdmin && <Link href="/admin-view">Admin</Link>}
 
                 <button
                   type="button"

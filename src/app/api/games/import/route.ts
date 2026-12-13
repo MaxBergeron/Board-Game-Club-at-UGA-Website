@@ -70,6 +70,10 @@ export async function POST(request: Request) {
   const authError = await requireAdmin();
   if (authError) return authError;
 
+  const submittedToken = request.headers
+    .get("authorization")
+    ?.match(/^Bearer\s+(.+)$/i)?.[1]
+    ?.trim();
   const apiToken = process.env.BGG_API_TOKEN;
   if (!apiToken) {
     return NextResponse.json(

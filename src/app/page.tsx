@@ -9,6 +9,7 @@ interface Game {
   name: string;
   lastPlayed: string;
   image: string;
+  submittedBy: string;
 }
 
 interface GameRecord {
@@ -22,16 +23,17 @@ interface PlayLog {
   playedAt?: string;
   createdAt?: string;
   imageURL?: string;
+  userId?: string;
 }
 
 function getPlayLogTimes(log: PlayLog): number {
-  const playedAt = Date.parse(log.playedAt ?? "");
-  if (Number.isFinite(playedAt)) {
-    return playedAt;
+  const createdAt = Date.parse(log.createdAt ?? "");
+  if (Number.isFinite(createdAt)) {
+    return createdAt;
   }
 
-  const createdAt = Date.parse(log.createdAt ?? "");
-  return Number.isFinite(createdAt) ? createdAt : 0;
+  const playedAt = Date.parse(log.playedAt ?? "");
+  return Number.isFinite(playedAt) ? playedAt : 0;
 }
 
 async function getGamesRecent(): Promise<Game[]> {
@@ -68,6 +70,7 @@ async function getGamesRecent(): Promise<Game[]> {
         name: log.game,
         lastPlayed: log.playedAt || log.createdAt || "Date not recorded",
         image: catalogGame?.image || "/bgc-logo.png",
+        submittedBy: log.userId || "Unknown member",
       };
     });
 }
@@ -117,13 +120,14 @@ export default function Home() {
     >
       <section
         style={{
-          minHeight: "65vh",
-          display: "flex",
+          minHeight: "45vh",
+          display: "grid",
+          gridTemplateRows: "1fr auto",
           alignItems: "center",
-          justifyContent: "center",
+          justifyItems: "center",
           background:
             "linear-gradient(rgba(11,16,32,0.82), rgba(29,78,216,0.65)), url('/bgc-background.gif') center/cover no-repeat",
-          padding: "3rem 2rem",
+          padding: "2rem 2rem",
           textAlign: "center",
         }}
       >
@@ -137,17 +141,17 @@ export default function Home() {
               fontWeight: 700,
             }}
           >
-            UGA BOARD GAME COMMUNITY
+            UGA BOARD GAME CLUB
           </p>
 
           <h1
             style={{
-              fontSize: "clamp(2.5rem, 6vw, 5rem)",
+              fontSize: "clamp(2rem, 4.2vw, 3.5rem)",
               margin: "1rem 0",
               lineHeight: 1.1,
             }}
           >
-            Welcome to UGA's Board Game Club
+            Welcome to UGA&apos;s Board Game Club
           </h1>
 
           <p
@@ -199,7 +203,34 @@ export default function Home() {
               View Activity
             </Link>)}
           </div>
+
         </div>
+
+        <Link
+        href="https://discord.gg/YUzrCvmRSy"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "0.65rem",
+          alignSelf: "center",
+          padding: "0.7rem 1.2rem",
+          borderRadius: "999px",
+          background: "#fff",
+          color: "#5865f2",
+          textDecoration: "none",
+          fontWeight: 700,
+        }}
+        >
+        <Image
+          src="/images/discord-logo.png"
+          alt=""
+          width={28}
+          height={28}
+        />
+        Join Our Discord Server
+        </Link>
       </section>
 
       <section
@@ -280,6 +311,9 @@ export default function Home() {
 
                 <p style={{ color: "#cbd5e1", lineHeight: 1.6 }}>
                   Last played: {game.lastPlayed}
+                </p>
+                <p style={{ color: "#93c5fd", lineHeight: 1.6 }}>
+                  Submitted by: {game.submittedBy}
                 </p>
               </div>
             </article>

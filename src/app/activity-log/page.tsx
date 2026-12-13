@@ -129,12 +129,15 @@ export default function ActivityLogPage() {
   }
 
   return (
-    <main>
+    <main className="activityPage">
       {isLoggedIn && (
         <div className="loggedIn">
-          <div>
-            <div className="searchAdd">
+          <header className="activityHeader">
+            <div className="activityHeading">
+              <p className="eyebrow">Club records</p>
               <h1>Activity Log</h1>
+            </div>
+            <div className="activityControls">
               <div className="searchBar">
                 <SearchBar
                   value={search}
@@ -147,15 +150,15 @@ export default function ActivityLogPage() {
                 <button onClick={openPrompt}>Add new entry</button>
               )}
             </div>
-            {isLoggedIn && isAdding && !isLoadingGames && (
-              <div id="popup">
-                <div className="newItem">
-                  <NewEntry gameNames={gamesNameList} currentData={undefined} onSaved={handleCreatedLog} />
-                  <button onClick={closePrompt}>Close</button>
-                </div>
+          </header>
+          {isLoggedIn && isAdding && !isLoadingGames && (
+            <section className="newEntryPanel" aria-label="Add activity log entry">
+              <div className="newItem">
+                <NewEntry gameNames={gamesNameList} currentData={undefined} onSaved={handleCreatedLog} />
+                <button type="button" className="closeEntryButton" onClick={closePrompt}>Close</button>
               </div>
-            )}
-          </div>
+            </section>
+          )}
           <LogList>
             {filteredList.map((log: PlayLogType, index: number) => (
               <ActivityLog

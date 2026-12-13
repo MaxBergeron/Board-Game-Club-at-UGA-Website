@@ -1,19 +1,26 @@
 .container {
-  min-height: 100vh;
-  padding: 60px 20px;
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  width: calc(100% - 2rem);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 0 3.5rem;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background: linear-gradient(135deg, #eef2ff, #f8f9ff, #e8eaff);
 }
 
 .accountCard {
   width: 100%;
   max-width: 650px;
-  padding: 40px;
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(35, 40, 100, 0.1);
+  box-sizing: border-box;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #dedede;
+  border-top: 4px solid #ba0c2f;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #171717;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
 }
 
 .header {
@@ -23,28 +30,28 @@
 .backLink {
   display: inline-block;
   margin-bottom: 25px;
-  color: #6265b5;
+  color: #ba0c2f;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
 }
 
 .backLink:hover {
-  color: #42458f;
+  color: #960a27;
   text-decoration: underline;
 }
 
 .header h1 {
   margin: 0 0 8px;
-  color: #24264b;
-  font-size: 30px;
-  font-weight: 700;
+  color: #171717;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.15;
 }
 
 .header p {
   margin: 0;
-  color: #77798d;
-  font-size: 15px;
+  color: #5b6472;
+  line-height: 1.6;
 }
 
 .profileSection {
@@ -61,8 +68,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 3px solid #f9e9ed;
   border-radius: 50%;
-  background: linear-gradient(135deg, #7779d9, #a5a6ef);
+  background: #ba0c2f;
   color: white;
   font-size: 25px;
   font-weight: 700;
@@ -70,13 +78,13 @@
 
 .profileText h2 {
   margin: 0 0 6px;
-  color: #292b50;
+  color: #171717;
   font-size: 22px;
 }
 
 .profileText p {
   margin: 0;
-  color: #85869a;
+  color: #697180;
   font-size: 14px;
   overflow-wrap: anywhere;
 }
@@ -84,12 +92,12 @@
 .divider {
   height: 1px;
   margin: 15px 0 25px;
-  background: #e9e9f1;
+  background: #dedede;
 }
 
 .detailsSection h3 {
   margin: 0 0 18px;
-  color: #292b50;
+  color: #171717;
   font-size: 18px;
 }
 
@@ -99,16 +107,16 @@
   align-items: center;
   gap: 20px;
   padding: 17px 0;
-  border-bottom: 1px solid #eeeeF4;
+  border-bottom: 1px solid #eeeeee;
 }
 
 .label {
-  color: #85869a;
+  color: #697180;
   font-size: 14px;
 }
 
 .value {
-  color: #333550;
+  color: #252a34;
   font-size: 14px;
   font-weight: 600;
   text-align: right;
@@ -124,8 +132,8 @@
 .activityButton {
   display: inline-block;
   padding: 12px 22px;
-  border-radius: 10px;
-  background: #6265b5;
+  border-radius: 0.45rem;
+  background: #ba0c2f;
   color: white;
   text-decoration: none;
   font-size: 14px;
@@ -134,7 +142,50 @@
 }
 
 .activityButton:hover {
-  background: #484b98;
+  background: #960a27;
+}
+
+@media (prefers-color-scheme: dark) {
+  .accountCard {
+    border-color: #343434;
+    border-top-color: #ba0c2f;
+    background: #171717;
+    color: #ededed;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 30%);
+  }
+
+  .header h1,
+  .profileText h2,
+  .detailsSection h3 {
+    color: #ededed;
+  }
+
+  .header p,
+  .profileText p,
+  .label {
+    color: #b6bbc4;
+  }
+
+  .divider,
+  .detailRow {
+    border-bottom-color: #343434;
+  }
+
+  .divider {
+    background: #343434;
+  }
+
+  .value {
+    color: #ededed;
+  }
+
+  .backLink {
+    color: #ef3340;
+  }
+
+  .backLink:hover {
+    color: #ff6b7a;
+  }
 }
 
 @media (max-width: 600px) {

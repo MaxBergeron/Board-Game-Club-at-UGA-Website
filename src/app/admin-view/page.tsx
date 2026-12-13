@@ -86,9 +86,10 @@ export default function AdminView() {
 
 const handleDownload = async (event: React.FormEvent) => {
   const baseUrl = "https://boardgamegeek.com/xmlapi2/thing?type=boardgame&stats=1&id=";
-  const value = "42e97112-637c-4104-87bc-798da1f00391"
 
   event.preventDefault();
+  const value = window.prompt("Enter your BoardGameGeek API key:") ?? "";
+  if (!value) return;
   const input = event.currentTarget.querySelector("input[name='gameIds']") as HTMLInputElement;
   const gameIds = input.value.split(",").map(id => id.trim());
   const consoleOutput = document.getElementById("console-output") as HTMLPreElement;
