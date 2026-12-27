@@ -1,4 +1,4 @@
-# Momentum
+# Board Game Club at UGA Website
 
 ##  Overview
 
@@ -26,11 +26,6 @@ Our team collaboratively designed, developed, and deployed this full-stack web a
 - Admin Only areas for precise control
 - Password Protected User logins 
 ---
-
-## Project Demonstration
-Watch our CSCI 4300 final project demonstration:
-
-https://www.youtube.com/watch?v=BSO2UjH_i2I
 
 
 ## Repository Structure
@@ -210,9 +205,6 @@ User
 | `/library`        | Game Library                     |
 | `/login`          | User login                       |
 | `/signup`         | User signup                      |
-
-## Future Improvements
-- Add automatic refreshing on database changes.
 
 ## Acknowledgements
 - kudos to Board Game Geek for their API.
