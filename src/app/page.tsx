@@ -221,6 +221,7 @@ export default function Home() {
           color: "#5865f2",
           textDecoration: "none",
           fontWeight: 700,
+          marginTop: "1.5rem",
         }}
         >
         <Image
