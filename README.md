@@ -3,7 +3,9 @@
 ##  Overview
 
 This repository represents the culminating project for CSCI 4300 – Web Programming at UGA.  
-Our team collaboratively designed, developed, and deployed this full-stack web application using React + Next.js, Node.js and MongoDB. 
+Our team collaboratively designed, developed, and deployed this full-stack web application using React + Next.js, Node.js and MongoDB.
+
+Can be viewed at: https://bgcatuga.club/
 
 ---
 
